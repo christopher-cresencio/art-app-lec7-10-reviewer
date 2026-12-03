@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Art Appreciation Reviewer — Lectures 7–10 (Dr. Allan C. Orate, UE)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --accent-text: #1d4ed8;
+      --mint-bg: #dcfce7;
+      --mint-border: #22c55e;
+      --mint-text: #14532d;
+      --warn-bg: #fef3c7;
+      --warn-border: #f59e0b;
+      --warn-text: #78350f;
+      --err-bg: #fee2e2;
+      --err-border: #ef4444;
+      --err-text: #7f1d1d;
+      --contrast-bg: #0f172a;
+      --contrast-fg: #ffffff;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --border-strong: #475569;
+      --accent: #60a5fa;
+      --accent-soft: #1e3a8a;
+      --accent-text: #bfdbfe;
+      --mint-bg: #064e3b;
+      --mint-border: #10b981;
+      --mint-text: #a7f3d0;
+      --warn-bg: #451a03;
+      --warn-border: #f59e0b;
+      --warn-text: #fde68a;
+      --err-bg: #450a0a;
+      --err-border: #f87171;
+      --err-text: #fecaca;
+      --contrast-bg: #f8fafc;
+      --contrast-fg: #0f172a;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+
+    /* Sticky Top Scroll Progress Bar */
+    #scrollProgressWrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--surface-2);
+      z-index: 1000;
+    }
+    #scrollProgressBar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #10b981);
+      transition: width 0.08s linear;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1.5px solid var(--border);
+      padding: 14px 16px 0;
+      position: sticky;
+      top: 4px;
+      z-index: 900;
+      box-shadow: var(--shadow);
+    }
+    .header-top {
+      max-width: 1080px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    button, .btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    button:hover { border-color: var(--border-strong); background: var(--surface-2); }
+    .btn-contrast {
+      background: var(--contrast-bg);
+      color: var(--contrast-fg);
+      border-color: var(--contrast-bg);
+    }
+    .btn-contrast:hover { opacity: 0.88; background: var(--contrast-bg); }
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-accent:hover { opacity: 0.9; background: var(--accent); }
+    .btn-mint {
+      background: var(--mint-bg);
+      color: var(--mint-text);
+      border-color: var(--mint-border);
+    }
+    .btn-danger {
+      color: var(--err-text);
+      border-color: var(--err-border);
+      background: var(--err-bg);
+    }
+    .btn-sm { padding: 4px 9px; font-size: 0.78rem; }
+
+    /* Single-row, non-wrapping underlined top tabs */
+    .top-tabs {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 4px;
+    }
+    .top-tabs::-webkit-scrollbar { display: none; }
+    .top-tab {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      border: none;
+      border-bottom: 3px solid transparent;
+      border-radius: 8px 8px 0 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .top-tab:hover { color: var(--text); background: var(--surface-2); }
+    .top-tab.active {
+      color: var(--accent-text);
+      border-bottom-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .top-tab.special {
+      border: 1.5px solid var(--accent);
+      border-bottom: 3px solid var(--accent);
+      color: var(--accent-text);
+      margin-left: 4px;
+    }
+    .top-tab.special.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .top-tab .pill-done {
+      font-size: 0.68rem;
+      background: var(--mint-bg);
+      color: var(--mint-text);
+      border: 1px solid var(--mint-border);
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
+
+    /* Main container */
+    main {
+      max-width: 1080px;
+      margin: 18px auto 72px;
+      padding: 0 16px;
+    }
+
+    /* Module Progress Bar */
+    .module-bar {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .progress-track {
+      flex: 1 1 220px;
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, var(--accent));
+      transition: width 0.25s ease;
+    }
+
+    /* Sub-tabs */
+    .sub-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .sub-tab {
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+    }
+    .sub-tab.active {
+      background: var(--contrast-bg);
+      color: var(--contrast-fg);
+      border-color: var(--contrast-bg);
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card.is-done {
+      border-color: var(--mint-border);
+    }
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .badge-lec { background: var(--accent-soft); color: var(--accent-text); border-color: transparent; }
+    .badge-done { background: var(--mint-bg); color: var(--mint-text); border-color: var(--mint-border); }
+    .badge-flag { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+
+    .card-q {
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .answer-box {
+      background: var(--mint-bg);
+      color: var(--mint-text);
+      border: 1.5px solid var(--mint-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+    .clue-box {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1.5px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+    }
+    .err-box {
+      background: var(--err-bg);
+      color: var(--err-text);
+      border: 1.5px solid var(--err-border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+    }
+
+    /* True/False */
+    .tf-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .tf-btn {
+      flex: 1;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    /* Enumeration */
+    .enum-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .enum-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .enum-input {
+      flex: 1 1 180px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .enum-input:focus { outline: none; border-color: var(--accent); }
+    .enum-input.correct {
+      border-color: var(--mint-border);
+      background: var(--mint-bg);
+      color: var(--mint-text);
+    }
+    .enum-input.wrong {
+      border-color: var(--err-border);
+      background: var(--err-bg);
+      color: var(--err-text);
+    }
+
+    /* Notes & Tables */
+    .recap-box {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .recap-box h3 { margin: 0 0 8px; font-size: 0.98rem; color: var(--accent-text); }
+    .recap-box ol, .recap-box ul { margin: 0; padding-left: 20px; }
+    .recap-box li { margin-bottom: 4px; font-size: 0.9rem; }
+
+    .note-section {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .note-section h3 { margin: 0 0 10px; font-size: 1.02rem; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 10px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 520px; }
+    th, td {
+      border: 1.5px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--surface-2); font-weight: 700; }
+
+    /* Mock Exam */
+    .exam-scoreboard {
+      position: sticky;
+      top: 104px;
+      z-index: 800;
+      background: var(--surface);
+      border: 1.5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .word-bank {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .wb-chip {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .wb-chip.used {
+      text-decoration: line-through;
+      opacity: 0.45;
+      border-color: var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    /* Collapsible Side Progress Panel */
+    #sideToggleBtn {
+      position: fixed;
+      right: 0;
+      top: 52%;
+      transform: translateY(-50%);
+      z-index: 950;
+      border-radius: 10px 0 0 10px;
+      border-right: none;
+      padding: 10px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--contrast-bg);
+      color: var(--contrast-fg);
+      box-shadow: -2px 2px 10px rgba(0, 0, 0, 0.2);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+    #sidePanel {
+      position: fixed;
+      top: 0;
+      right: -320px;
+      width: 300px;
+      max-width: 88vw;
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1.5px solid var(--border);
+      z-index: 980;
+      padding: 18px 16px;
+      overflow-y: auto;
+      transition: right 0.22s ease;
+      box-shadow: -4px 0 20px rgba(0, 0, 0, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    #sidePanel.open { right: 0; }
+    .side-stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+    }
+
+    /* Rapid-Fire Modal */
+    #rapidModal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      z-index: 1100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    #rapidModal.open { display: flex; }
+    .rapid-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      max-width: 600px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-title {
+      margin: 18px 0 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+    a { color: var(--accent); }
+
+    @media (max-width: 768px) {
+      .card-grid { grid-template-columns: 1fr; }
+      .header-top { flex-direction: column; align-items: flex-start; }
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .exam-scoreboard { top: 132px; }
+    }
+
+    @media print {
+      #scrollProgressWrap, header, .sub-tabs, .toolbar, #sideToggleBtn, #sidePanel, #rapidModal,
+      .btn, button, .tf-actions, .exam-scoreboard { display: none !important; }
+      body { background: #fff; color: #000; font-size: 11pt; }
+      main { max-width: 100%; margin: 0; padding: 0; }
+      .card-grid { grid-template-columns: 1fr; gap: 8px; }
+      .card, .note-section, .recap-box { break-inside: avoid; box-shadow: none; border: 1px solid #999; }
+      .answer-box, .clue-box { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollProgressWrap"><div id="scrollProgressBar"></div></div>
+
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <h1>Art Appreciation Reviewer (Lectures 7–10)</h1>
+        <p>Synthesized strictly from Dr. Allan C. Orate (UE) PDFs, Epilogue &amp; Classroom Video Links</p>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggleBtn" type="button" title="Toggle Light/Dark theme">🌙 Dark</button>
+        <button id="printBtn" type="button" title="Print Cram Sheet">🖨️ Print Cram Sheet</button>
+      </div>
+    </div>
+    <nav class="top-tabs" id="topTabs" role="tablist" aria-label="Lectures and Modes"></nav>
+  </header>
+
+  <main id="appMain"></main>
+
+  <button id="sideToggleBtn" type="button" aria-label="Toggle Progress Panel">Cards 0/0</button>
+  <aside id="sidePanel" aria-label="Study Progress Panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="font-size:1rem;">Study Progress</strong>
+      <button id="sideCloseBtn" type="button" class="btn-sm">✕</button>
+    </div>
+    <div id="sidePanelBody"></div>
+  </aside>
+
+  <div id="rapidModal" role="dialog" aria-modal="true" aria-label="Rapid-Fire Recall">
+    <div class="rapid-box" id="rapidBox"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'artapp_lec7_10_state_v1';
+
+      // =========================================================================
+      // STRICTLY SOURCE-GROUNDED CURRICULUM DATA (LECTURES 7–10 ONLY)
+      // =========================================================================
+      const LECTURES = {
+        lec7: {
+          id: 'lec7',
+          tabLabel: 'Lec 7',
+          title: 'Lecture 7: Becoming Filipino Through Folk Dance (Epilogue & Videos)',
+          subtitle: 'Sources: Epilogue - Becoming Filipino Through... PDF & Classroom Video Links (Binatbatan, Singkil, Balitaw)',
+          recap: [
+            'Mindanao dances are grounded in ancient animist roots as well as deep historical trade and cultural connections with the broader Southeast Asian and Islamic worlds.',
+            'Spatial form: Mindanao dances favor curvilinear, spiral, and serpentine paths (flowing, looping, coiled, circular) over rigid geometric grids or straight lines.',
+            'Body & posture: They feature hyper-articulated upper-body isolation (fingers, wrists, elbows, shoulders, head) anchored by low, slightly bent, outward-rotated stances.',
+            'Music & rhythm: Movement progresses in cyclical, hypnotic loops driven by the intricate percussive ostinato of kulintang and agong ensembles.',
+            'Classroom video pointers highlight three Philippine folk dances: Binatbatan (Ilocano occupational dance, Ilocos Norte), Singkil (Maranao royal dance), and Balitaw (Silay folk dance).'
+          ],
+          notesHtml: `
+            <div class="note-section">
+              <h3>7.1 Epilogue: Mindanao Dances — Defining Characteristics</h3>
+              <ul>
+                <li><strong>Cultural &amp; Historical Roots:</strong> Grounded in ancient <strong>animist roots</strong> and deep historical trade and cultural connections with the broader <strong>Southeast Asian</strong> and <strong>Islamic</strong> worlds.</li>
+                <li><strong>1. Curvilinear, Spiral, and Serpentine Forms:</strong> Spatial patterns that favor flowing, looping, coiled, and circular paths over rigid geometric grids or straight lines.</li>
+                <li><strong>2. Hyper-Articulated Upper Body and Grounded Postures:</strong> Intense focus on the isolation and fluid flexibility of the <em>fingers, wrists, elbows, shoulders, and head</em>, anchored by <em>low, slightly bent, outward-rotated stances</em>.</li>
+                <li><strong>3. Cyclical and Hypnotic Progressions:</strong> Continuous, meditative, yet intensely dynamic movement loops driven by the intricate percussive ostinato of <strong>kulintang</strong> and <strong>agong</strong> ensembles.</li>
+              </ul>
+            </div>
+            <div class="note-section">
+              <h3>7.2 Folk Dances Comparison Table (From Epilogue &amp; Classroom Video Links)</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Folk Dance / Tradition</th>
+                      <th>Region / Origin</th>
+                      <th>Classification / Context</th>
+                      <th>Key Elements / Musical Accompaniment</th>
+                      <th>Source Link</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Binatbatan</strong></td>
+                      <td>Ilocos Norte (Ilocano Cultural Heritage)</td>
+                      <td>Occupational Folk Dance</td>
+                      <td>Listed in Classroom Video 1 as an Ilocano occupational folk dance heritage.</td>
+                      <td><a href="https://youtu.be/7o4Gbf6xWhE" target="_blank" rel="noopener">Video 1</a></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Singkil</strong></td>
+                      <td>Maranao (Mindanao)</td>
+                      <td>Maranao Royal Dance</td>
+                      <td>Mindanao tradition connected to Islamic/Southeast Asian worlds; kulintang &amp; agong ensembles, curvilinear &amp; hyper-articulated upper-body forms.</td>
+                      <td><a href="https://youtu.be/QiokZbQOg2s" target="_blank" rel="noopener">Video 2</a></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Balitaw</strong></td>
+                      <td>Silay (Philippines)</td>
+                      <td>Philippine Folk Dance</td>
+                      <td>Featured in Classroom Video 3 as Silay Philippine Folk Dance.</td>
+                      <td><a href="https://youtu.be/pu6_-7mRr1M" target="_blank" rel="noopener">Video 3</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="muted">Note: Only details explicitly present in the Epilogue PDF and the three provided Classroom video titles are included above.</p>
+            </div>
+          `,
+          identifications: [
+            { id: 'l7-id-1', q: 'What two historical/cultural foundations ground Mindanao dances according to the Epilogue PDF?', a: 'Ancient animist roots and historical trade/cultural connections with the broader Southeast Asian and Islamic worlds.' },
+            { id: 'l7-id-2', q: 'Which Mindanao dance characteristic favors flowing, looping, coiled, and circular spatial paths over rigid geometric grids or straight lines?', a: 'Curvilinear, Spiral, and Serpentine Forms' },
+            { id: 'l7-id-3', q: 'Which Mindanao dance characteristic focuses on isolating the fingers, wrists, elbows, shoulders, and head while anchored by low, slightly bent, outward-rotated stances?', a: 'Hyper-Articulated Upper Body and Grounded Postures' },
+            { id: 'l7-id-4', q: 'Which two percussive instruments/ensembles drive the cyclical and hypnotic progressions of Mindanao dances?', a: 'Kulintang and agong ensembles' },
+            { id: 'l7-id-5', q: 'What occupational folk dance from Ilocos Norte (Ilocano cultural heritage) is featured in Lecture 7 Video 1?', a: 'Binatbatan' },
+            { id: 'l7-id-6', q: 'What Maranao royal dance is featured in Lecture 7 Video 2?', a: 'Singkil' },
+            { id: 'l7-id-7', q: 'What Philippine folk dance from Silay is featured in Lecture 7 Video 3?', a: 'Balitaw' }
+          ],
+          trueFalse: [
+            { id: 'l7-tf-1', q: 'Mindanao dances favor rigid geometric grids and straight lines over flowing or circular paths.', ans: false, exp: 'They favor curvilinear, spiral, and serpentine forms—flowing, looping, coiled, and circular paths—over rigid geometric grids or straight lines.' },
+            { id: 'l7-tf-2', q: 'In Mindanao dances, the lower body maintains high, straight-legged stances.', ans: false, exp: 'Upper-body articulation is anchored by low, slightly bent, outward-rotated stances.' },
+            { id: 'l7-tf-3', q: 'Binatbatan is presented as an Ilocano occupational folk dance from Ilocos Norte.', ans: true, exp: 'Video 1 explicitly titles it "Binatbatan Occupational Folk Dance | Ilocano Cultural Dance Heritage [Ilocos Norte Philippines]".' },
+            { id: 'l7-tf-4', q: 'Singkil is identified as a Maranao royal dance.', ans: true, exp: 'Video 2 explicitly titles it "Singkil (Maranao Royal Dance)".' }
+          ],
+          enumerations: [
+            {
+              id: 'l7-en-1',
+              q: 'Enumerate the 3 defining characteristics of Mindanao dances from the Epilogue PDF.',
+              ordered: false,
+              items: [
+                { label: 'Characteristic 1', accepted: ['Curvilinear, Spiral, and Serpentine Forms', 'Curvilinear spiral and serpentine forms', 'Curvilinear forms'] },
+                { label: 'Characteristic 2', accepted: ['Hyper-Articulated Upper Body and Grounded Postures', 'Hyper-articulated upper body', 'Grounded postures'] },
+                { label: 'Characteristic 3', accepted: ['Cyclical and Hypnotic Progressions', 'Cyclical progressions', 'Hypnotic progressions'] }
+              ]
+            },
+            {
+              id: 'l7-en-2',
+              q: 'Enumerate the 3 Philippine folk dances featured in the Lecture 7 video links.',
+              ordered: false,
+              items: [
+                { label: 'Dance 1', accepted: ['Binatbatan'] },
+                { label: 'Dance 2', accepted: ['Singkil'] },
+                { label: 'Dance 3', accepted: ['Balitaw'] }
+              ]
+            }
+          ],
+          explainIt: [
+            {
+              id: 'l7-ex-1',
+              q: 'How do the posture and spatial patterns of Mindanao dances work together?',
+              clue: 'Think about the contrast between the lower body anchor and the upper body + floor path.',
+              exp: 'The dancer stays anchored in low, slightly bent, outward-rotated stances (grounded posture), which frees the fingers, wrists, elbows, shoulders, and head for hyper-articulated, fluid isolation while moving along curvilinear, spiral, and serpentine paths.'
+            },
+            {
+              id: 'l7-ex-2',
+              q: 'Why are Mindanao dances described as "cyclical and hypnotic"?',
+              clue: 'Connect the movement loops to the musical accompaniment.',
+              exp: 'They use continuous, meditative, yet intensely dynamic movement loops driven by the intricate percussive ostinato (repeating rhythmic patterns) of kulintang and agong ensembles.'
+            }
+          ]
+        },
+
+        lec8: {
+          id: 'lec8',
+          tabLabel: 'Lec 8',
+          title: 'Lecture 8: Art and Mathematics: Aesthetic Formalism',
+          subtitle: 'Sources: Lecture 8 PDF (137 slides), Panofsky (1955), Vitruvian Man, Golden Ratio & Music/Math Videos',
+          recap: [
+            'Aesthetic Formalism (Aristotle & Thomas Aquinas) is grounded in Hylomorphism: Substantial Form (essence) + Prime Matter (accidents/sense data) = Thing.',
+            'The Form of Beauty requires Order (whole divided into parts) + Structure (parts composing the whole), Proper Proportion, Overall Integrity, and Simplicity.',
+            'Leonardo da Vinci’s Vitruvian Man (1490, from Marcus Vitruvius’s De Architectura, 15 BC) links geometry to human nature: Circle (spiritual, navel), Square (material, genital), Triangle (mystical, abdomen), Pentagram (supernatural, xiphoid).',
+            'Pythagoras (ultimate reality = Number) underpins the Golden Measure: Golden Ratio $\\phi = \\frac{a+b}{a} = \\frac{a}{b} \\approx 1.618$, Golden Rectangle, and Golden Spiral (Parthenon, Mona Lisa, Hokusai, Mondrian, Apple/Twitter logos).',
+            'Music has a mathematical structure: Rhythm (time signature & note fractions $\\frac{1}{1}, \\frac{1}{2}, \\frac{1}{4}, \\frac{1}{8}, \\frac{1}{16}$ summing to 1 per $\\frac{4}{4}$ measure) and Pitch (Guido de Arezzo’s Ut queant laxis, chords, Beethoven & Pachelbel).'
+          ],
+          notesHtml: `
+            <div class="note-section">
+              <h3>8.1 Aesthetic Formalism &amp; The Form of Beauty</h3>
+              <ul>
+                <li><strong>Philosophers:</strong> <strong>Aristotle</strong> (384–322 BC) and <strong>Thomas Aquinas</strong> (1225–1274, <em>Doctor Angelicus</em>, <em>Summa Theologica</em>). Depicted in Raphael’s <em>The School of Athens</em> (1511: Leonardo as Plato, Michelangelo as Aristotle) and Crevelli’s <em>Thomas Aquinas</em> (1476).</li>
+                <li><strong>Hylomorphism:</strong> $\\text{Substantial Form (essence, e.g. chairness)} + \\text{Prime Matter (accidents/sense data, e.g. blue, wooden)} = \\text{Thing}$.</li>
+                <li><strong>Principles of Beauty:</strong>
+                  <ul>
+                    <li><strong>Fundamental:</strong> <em>Order</em> (whole divided into parts) and <em>Structure</em> (parts composing the whole). Both needed for Beauty.</li>
+                    <li><strong>Specific:</strong> <em>Proper Proportion</em> (relation of parts with one another) and <em>Overall Integrity</em> (relation of whole with itself).</li>
+                    <li><strong>Individual:</strong> <em>Simplicity</em> (fewer parts, fewer connections). <strong>God</strong> is the absolutely simple being (pure spirit, essence = existence) → perfectly beautiful (Bernini, <em>Ecstasy of St. Therese</em>).</li>
+                  </ul>
+                </li>
+              </ul>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Order &amp; Structure</th><th>Result</th><th>Slide Artwork Example</th></tr></thead>
+                  <tbody>
+                    <tr><td>No order, no structure</td><td>Ugly</td><td>Abstract chaotic scribble</td></tr>
+                    <tr><td>With order, no structure</td><td>Ugly</td><td><strong>Dalí</strong>, <em>Galatea of the Spheres</em> (1952, Molecular Theory)</td></tr>
+                    <tr><td>Without order, with structure</td><td>Ugly</td><td><strong>Picasso</strong>, <em>Bust of a Woman with a Hat</em> (1939)</td></tr>
+                    <tr><td>With order AND with structure</td><td><strong>Beautiful</strong></td><td><strong>Matisse</strong>, <em>Portrait of Madame Matisse</em> (1905)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="note-section">
+              <h3>8.2 Harmony of Proportion &amp; Vitruvian Man (1490)</h3>
+              <p>Based on <strong>Marcus Vitruvius</strong>’s <em>De Architectura</em> (15 BC) and <strong>Protagoras</strong>’s <em>"Man is the measure of all things"</em> (453–360 BC, Crete). Key proportions: outspread arms = height; height = 8 heads; head = 4 palms (1 palm = 4 fingers); middle of height = root of penis ($\\frac{1}{2}$); shoulder width = $\\frac{1}{4}$; foot = $\\frac{1}{7}$; hand = $\\frac{1}{10}$; elbow to armpit = $\\frac{1}{8}$.</p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Geometric Shape</th><th>Aspect of Man</th><th>Center on Body</th><th>Artworks / Examples in Slides</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Circle</strong></td><td>Spiritual</td><td>Navel</td><td>Zen Painting (<em>Circle</em>), Kandinsky (<em>Several Circles</em>, 1926)</td></tr>
+                    <tr><td><strong>Square</strong></td><td>Material</td><td>Genital</td><td>El Greco (<em>Christ Carrying the Cross</em>, 1578, square halo), Malevich (<em>Red Square</em>, 1915, Suprematism)</td></tr>
+                    <tr><td><strong>Circle + Square / Arch</strong></td><td>Heaven + Earth</td><td>—</td><td>El Greco (<em>Burial of Count Orgaz</em>, 1586); Manila Cathedral (Fernando Ocampo, 1958, Romanesque); San Sebastian Church (Genaro Palacios, 1891, Gothic); Tayabas &amp; Pitogo Churches (Baroque)</td></tr>
+                    <tr><td><strong>Triangle</strong></td><td>Mystical</td><td>Abdomen</td><td>Holy Trinity, Trespico Medallion (Quiapo <em>agimat</em>), Great Pyramids of Giza (2,500 BC)</td></tr>
+                    <tr><td><strong>Pentagram</strong> (5-sided star)</td><td>Supernatural</td><td>Xiphoid (Greek <em>xiphos</em> = sword)</td><td>Superman Logo, The Pentagon (Virginia, USA)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>Classical &amp; Philippine Sculptures:</strong> <em>Kouros</em> (600 BC), Praxiteles (<em>Doryphorus</em> 440 BC, <em>Hermes</em> 340 BC), Myron (<em>Discobolus</em> 460 BC), <em>Venus de Milo</em> (150 BC), Michelangelo (<em>David</em> 1501), Guillermo Tolentino (<em>Oblation</em> 1939, model: Fernando Poe Sr.; <em>Alma Mater / Lualhati</em> 1957, UE Manila, model: Ofelia Salas).</p>
+            </div>
+
+            <div class="note-section">
+              <h3>8.3 The Golden Measure &amp; 8.4 Mathematical Structure of Music</h3>
+              <ul>
+                <li><strong>Pythagoras (570–490 BC, Samos):</strong> Ultimate reality is <strong>Number</strong> (eternal, unchanging, indestructible).</li>
+                <li><strong>Golden Ratio:</strong> $\\frac{a}{b} = \\frac{a+b}{a} \\approx 1.618$ ($1.618 : 1$). Seen in Parthenon (447 BC), Leonardo’s <em>Vitruvian Man</em>, <em>Mona Lisa</em>, <em>St. John the Baptist</em>, Manet’s <em>Olympia</em> (1865), Hokusai’s <em>Great Wave</em> (1833), Mondrian’s <em>Composition</em> (1918), Apple &amp; Twitter logos, Violin, Pentagram.</li>
+                <li><strong>Auditory Elements:</strong> Rhythm (length), Pitch (height), Dynamics (volume), Tempo (speed). Tone = sound; Note = written tone.</li>
+                <li><strong>Rhythm &amp; Fractions:</strong> Time signature ($\\frac{4}{4}$: 4 beats/measure, quarter note = 1 beat). Note values sum to $1$ per measure ($1$, $\\frac{1}{2}$, $\\frac{1}{4}$, $\\frac{1}{8}$, $\\frac{1}{16}$).</li>
+                <li><strong>Pitch &amp; Chords:</strong> Notes (<em>do-re-mi-fa-sol-la-ti-do</em>) from <strong>Guido de Arezzo</strong>’s (991–1033) hymn <em>Ut queant laxis</em>. Chords follow intervals $2 - 1.5 - 2.5$ (C Major, D Major). Examples: <strong>Beethoven</strong>’s <em>Moonlight Sonata</em> (C# Minor), <strong>Pachelbel</strong>’s <em>Canon in D Major</em> (D–A–Bm–A–G–F#m/D–G–A).</li>
+                <li><strong>Videos:</strong> <a href="https://youtube.com/shorts/mIPaIx8PzQQ" target="_blank" rel="noopener">Golden Ratio Explained</a> | <a href="https://youtu.be/IuzMQEAlDe0" target="_blank" rel="noopener">Vitruvian Man Facts</a> | <a href="https://youtu.be/jKNvFaE-3Zc" target="_blank" rel="noopener">Clive Bell: Aesthetic Hypothesis</a></li>
+              </ul>
+            </div>
+          `,
+          identifications: [
+            { id: 'l8-id-1', q: 'Who are the two main philosophers of Aesthetic Formalism in Lecture 8.1?', a: 'Aristotle (384–322 BC) and Thomas Aquinas (1225–1274)' },
+            { id: 'l8-id-2', q: 'What theory states that every thing is composed of Substantial Form (essence) and Prime Matter (accidents/sense data)?', a: 'Hylomorphism' },
+            { id: 'l8-id-3', q: 'In Lecture 8.1, which artwork by Salvador Dalí (1952) illustrates "with order, but no structure" (Ugly)?', a: 'Galatea of the Spheres' },
+            { id: 'l8-id-4', q: 'Which artwork by Henri Matisse (1905) illustrates "with order and with structure" (Beautiful)?', a: 'Portrait of Madame Matisse' },
+            { id: 'l8-id-5', q: 'Which artwork by Pablo Picasso (1939) illustrates "without order, but with structure" (Ugly)?', a: 'Bust of a Woman with a Hat' },
+            { id: 'l8-id-6', q: 'In Vitruvian Man, what body part is the center of the Circle (Spiritual), and what is the center of the Square (Material)?', a: 'Navel (Circle / Spiritual) and Genital (Square / Material)' },
+            { id: 'l8-id-7', q: 'In Vitruvian Man, what does the Triangle represent and what is its center?', a: 'Mystical; center is the Abdomen' },
+            { id: 'l8-id-8', q: 'In Vitruvian Man, what does the Pentagram represent and what is its center?', a: 'Supernatural; center is the Xiphoid (from Greek xiphos, meaning sword)' },
+            { id: 'l8-id-9', q: 'Who wrote De Architectura (15 BC), the basis for Leonardo da Vinci’s Vitruvian Man (1490)?', a: 'Marcus Vitruvius' },
+            { id: 'l8-id-10', q: 'Who sculpted the Oblation (UP Diliman, 1939; model Fernando Poe Sr.) and Alma Mater / Lualhati (UE Manila, 1957; model Ofelia Salas)?', a: 'Guillermo Tolentino' },
+            { id: 'l8-id-11', q: 'Who taught that the ultimate reality is Number (eternal, unchanging, indestructible)?', a: 'Pythagoras (570–490 BC, Samos)' },
+            { id: 'l8-id-12', q: 'What is the numerical value of the Golden Ratio?', a: '1.618 (1.618 : 1)' },
+            { id: 'l8-id-13', q: 'Who composed the hymn Ut queant laxis (991–1033) from which the solfège note names (do, re, mi, fa, sol, la, ti) originated?', a: 'Guido de Arezzo' }
+          ],
+          trueFalse: [
+            { id: 'l8-tf-1', q: 'In Hylomorphism, "Matter" refers to the essence or substance of a thing, while "Form" refers to its accidents like color.', ans: false, exp: 'It is the reverse: Form is the substance/essence (e.g., chairness), while Matter is the accidents/sense data (e.g., blue, wooden).' },
+            { id: 'l8-tf-2', q: 'According to Thomas Aquinas, God is the absolutely simple being (pure spirit without parts) and therefore absolutely and perfectly beautiful.', ans: true, exp: 'Simplicity means fewer parts and connections; God has no parts (essence identical with existence).' },
+            { id: 'l8-tf-3', q: 'In El Greco’s Christ Carrying the Cross (1578), the square halo signifies that Jesus is in heaven.', ans: false, exp: 'The square symbolizes the material world, so the square halo means Jesus is on earth (the material world).' },
+            { id: 'l8-tf-4', q: 'According to Vitruvius, the height of a man is equal to 8 heads and equal to the length of his outspread arms.', ans: true, exp: 'Vitruvius’s canon states height = 8 heads = outspread arms.' },
+            { id: 'l8-tf-5', q: 'In a 4/4 time signature, the fractional values of the notes in every measure always sum to 1.', ans: true, exp: 'Slides 129–130 explicitly state: "The values of notes are always equivalent to 1 for every measure."' }
+          ],
+          enumerations: [
+            {
+              id: 'l8-en-1',
+              q: 'Enumerate the 5 Principles of the Form of Beauty (2 Fundamental, 2 Specific, 1 Individual).',
+              ordered: false,
+              items: [
+                { label: 'Fundamental 1', accepted: ['Order'] },
+                { label: 'Fundamental 2', accepted: ['Structure'] },
+                { label: 'Specific 1', accepted: ['Proper Proportion', 'Proportion'] },
+                { label: 'Specific 2', accepted: ['Overall Integrity', 'Integrity'] },
+                { label: 'Individual', accepted: ['Simplicity'] }
+              ]
+            },
+            {
+              id: 'l8-en-2',
+              q: 'Enumerate the 4 Auditory Elements of Music (Sense Data of Music as Sound).',
+              ordered: false,
+              items: [
+                { label: 'Length', accepted: ['Rhythm'] },
+                { label: 'Height', accepted: ['Pitch'] },
+                { label: 'Volume', accepted: ['Dynamics'] },
+                { label: 'Speed', accepted: ['Tempo'] }
+              ]
+            }
+          ],
+          explainIt: [
+            {
+              id: 'l8-ex-1',
+              q: 'Why does Aesthetic Formalism consider Dalí’s Galatea of the Spheres (1952) and Picasso’s Bust of a Woman with a Hat (1939) "ugly" in formalist terms?',
+              clue: 'Check which of the two fundamental principles (Order vs. Structure) each painting lacks.',
+              exp: 'Formalism requires BOTH Order (whole divided into parts) and Structure (parts composing a coherent whole). Dalí’s Galatea has order (neatly arranged spheres) but no unified structure, whereas Picasso’s Bust has structure but lacks conventional order. Only when both are present (like Matisse’s Madame Matisse) does formalist theory call it beautiful.'
+            },
+            {
+              id: 'l8-ex-2',
+              q: 'How does El Greco’s The Burial of Count Orgaz (1586) use Vitruvian geometry?',
+              clue: 'Compare the upper half and lower half of the painting.',
+              exp: 'The painting combines the Circle/Arch at the top (representing Heaven, the spiritual world) and the Square/rectangular composition at the bottom (representing Earth, the material world).'
+            }
+          ]
+        },
+
+        lec9: {
+          id: 'lec9',
+          tabLabel: 'Lec 9',
+          title: 'Lecture 9: Art and Anthropology: Cultural Relativism',
+          subtitle: 'Sources: Lecture 9 PDF (109 slides), Cultural Relativism Reading & Classroom Videos (Suri, Padaung, Foot Binding, Bustle, Batok)',
+          recap: [
+            'Jean-Jacques Rousseau (Social Contract) contrasts the State of Nature (savagery) with Society/Civilization, where culture, custom, and convention shape ethnocentric judgments of beauty.',
+            'Franz Boas (1848–1942) founded Cultural Relativism and Historical Particularism: culture—not race—determines behavior; each society has its own unique history and aesthetic standard ("Beauty is in the culturally conditioned eye of the beholder").',
+            'Female body beauty varies across cultures: Suri lip plates (Africa), Padaung neck rings (Myanmar), Chinese foot binding / Lotus Feet (800 BC–1917, modern parallel: "Tiis Ganda" high heels).',
+            'Hindu Art of Pleasure: Samsara (reincarnation) & Karma (cause/effect); 4 goals (Dharma, Artha, Kama, Moksha). Kama (pleasure, Kama Sutra by Vatsyayana, Khajuraho Temple, Anekaparigraha) helps attain Moksha.',
+            'Popular culture & Filipino Batok: Renaissance shaved eyebrows vs. modern brows; 1880s French Bustle; Damian Domingo’s native costumes; Boxer Codex (1590) Las Islas de los Pintados & Apo Whang-Od (GAMABA).'
+          ],
+          notesHtml: `
+            <div class="note-section">
+              <h3>9.1 Cultural Relativism in Aesthetics</h3>
+              <ul>
+                <li><strong>Jean-Jacques Rousseau (1712–1788, <em>Social Contract</em>):</strong> Society arises when humans leave the <em>State of Nature</em> (savagery) for <em>Civilization</em> (community governed by culture, tradition, law, custom, convention, leading to ethnocentric concepts of beauty).</li>
+                <li><strong>Franz Boas (1848–1942):</strong> Works: <em>Anthropology and Modern Life</em>, <em>The Mind of Primitive Man</em>, <em>Primitive Arts</em>.
+                  <ul>
+                    <li><strong>Cultural Relativism &amp; Historical Particularism:</strong> Rejects the comparative approach and cultural evolutionism; favors the <strong>inductive method</strong> ("Collect data first, theorize later").</li>
+                    <li>Asserts <strong>culture, not race</strong>, determines behavior. No single universal culture exists for all people at all times.</li>
+                    <li>Avoid value judgment: <em>"Beauty is in the (culturally conditioned) eye of the beholder."</em></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+
+            <div class="note-section">
+              <h3>9.2 Culture, Beauty &amp; the Female Body + 9.3 Hindu Art of Pleasure</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Society / Culture</th><th>Practice / Standard</th><th>Meaning &amp; Cultural Context</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Suri People (Africa)</strong></td><td>Lower lip plate</td><td>Determines a woman’s beauty and acceptance in her society (Video 9.1).</td></tr>
+                    <tr><td><strong>Padaung People (Myanmar)</strong></td><td>Long neck with spiral rings</td><td>Determines beauty and social acceptance (Video 9.2).</td></tr>
+                    <tr><td><strong>Chinese (800 BC–1917)</strong></td><td>Foot Binding (<em>Lotus Feet</em> / <em>Golden Lotus</em>, 4 in.)</td><td>Age 3–17; Lotus Shoes = social status; sexual connotation ("second vagina"); retarded Chinese economy for ~2,500 yrs. Modern parallel: <em>"Tiis Ganda"</em> (high heels).</td></tr>
+                    <tr><td><strong>Hindu Culture (India)</strong></td><td><em>Kama Sutra</em> (Vatsyayana, 200 AD), Khajuraho Temple, <em>Anekaparigraha</em></td><td><em>Kama</em> (pleasure) is one of 4 goals (with <em>Dharma</em>, <em>Artha</em>, <em>Moksha</em>) under laws of <em>Samsara</em> &amp; <em>Karma</em>. Sacred prostitute helps men experience pleasure to attain <em>Moksha</em>.</td></tr>
+                    <tr><td><strong>Japan</strong></td><td><em>Geisha</em>, <em>Hentai</em>, Hokusai’s <em>The Pillow Book</em></td><td>Traditional professional female entertainer (<em>Geisha</em>); erotic art/cartoons.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="note-section">
+              <h3>9.4 Popular Culture &amp; 9.5 Batok: Art of the Tattoo</h3>
+              <ul>
+                <li><strong>Popular Culture Relativism:</strong> Passing/recycling beauty trends (<em>Baduy</em>, <em>Bakya</em>, <em>Jologs</em>, <em>Conyo</em>).</li>
+                <li><strong>Eyebrows:</strong> Renaissance fashion = <em>shaved eyebrows</em> (Leonardo’s <em>Ginevra de’ Benci</em>, <em>Lady with an Ermine</em>; Vermeer’s <em>Girl with a Pearl Earring</em>) vs. Modern = shaped eyebrows (Amorsolo’s <em>Girl with a Basket of Mango</em>, 1956).</li>
+                <li><strong>Clothing:</strong> 1880s French <strong>Bustle</strong> (framework at the back to keep heavy skirts from dragging — Seurat’s <em>La Grande Jatte</em>, 1888; Diane Kruger at 2012 Oscars). Spanish-period Philippines: <strong>Damian Domingo</strong> watercolors (<em>Ilustrado</em> class, <em>Taho Vendor</em>, <em>Fish Vendor of Manila</em>, <em>A Native Laborer</em>).</li>
+                <li><strong>Batok (Tattoo):</strong> Philippines called <em>Las Islas de los Pintados</em> (<strong>Boxer Codex</strong>, 1590). Tattoos signified <strong>status, beauty, family, pride, combat, courage, and strength</strong>. <strong>Apo Whang-Od</strong> (<em>Mambabatok</em>, Mountain Province, <strong>GAMABA Awardee</strong>); modern: <strong>Batista</strong> (WWF), <strong>Pintados Festival</strong> (Tacloban City).</li>
+                <li><strong>Videos:</strong> <a href="https://youtu.be/2TJkWFRNJHY" target="_blank" rel="noopener">Late Bustle Era</a> | <a href="https://youtu.be/0FME1At3vmI" target="_blank" rel="noopener">Padaung Neck Stretching</a> | <a href="https://youtu.be/lpxBQ_Id4mY" target="_blank" rel="noopener">Suri Lip Plates</a></li>
+              </ul>
+            </div>
+          `,
+          identifications: [
+            { id: 'l9-id-1', q: 'Who is the anthropologist who championed Cultural Relativism and Historical Particularism, arguing that culture—not race—determines behavior?', a: 'Franz Boas (1848–1942)' },
+            { id: 'l9-id-2', q: 'Which philosophical work by Jean-Jacques Rousseau (1712–1788) explains the transition from the State of Nature to Society/Civilization?', a: 'Social Contract' },
+            { id: 'l9-id-3', q: 'What research method does Franz Boas favor ("Collect data first, theorize later")?', a: 'Inductive Method' },
+            { id: 'l9-id-4', q: 'Which African society uses a plate on the lower lip as a cultural standard of female beauty and acceptance?', a: 'Suri People' },
+            { id: 'l9-id-5', q: 'Which society in Myanmar uses spiral rings to elongate the neck as a standard of female beauty?', a: 'Padaung People' },
+            { id: 'l9-id-6', q: 'What was the ideal 4-inch bound foot in traditional China called, and what is the modern Filipino parallel mentioned in the slides?', a: 'Golden Lotus (Lotus Feet); modern parallel: "Tiis Ganda" (high heels)' },
+            { id: 'l9-id-7', q: 'Who compiled the Kama Sutra (200 AD), and what do the Sanskrit words "kama" and "sutra" mean?', a: 'Vatsyayana; kama = desire/pleasure, sutra = string/thread (manual of aphorisms)' },
+            { id: 'l9-id-8', q: 'In Hindu culture, what is an Anekaparigraha?', a: 'A sacred prostitute who fulfills men’s experience of pleasure (kama) to help them attain spiritual release (moksha).' },
+            { id: 'l9-id-9', q: 'What 1880s French fashion framework was worn at the back of a woman to prevent heavy skirts from dragging?', a: 'Bustle' },
+            { id: 'l9-id-10', q: 'Which Filipino artist painted watercolors of Filipinos in native costumes (Ilustrado class, Taho Vendor, Fish Vendor) during the Spanish period?', a: 'Damian Domingo' },
+            { id: 'l9-id-11', q: 'What 1590 manuscript illustrated tattooed Filipinos ("Las Islas de los Pintados")?', a: 'Boxer Codex (1590)' },
+            { id: 'l9-id-12', q: 'Who is the famed Mambabatok from Mountain Province and GAMABA Awardee featured in Lecture 9.5?', a: 'Apo Whang-Od (Apo Wang Ud)' }
+          ],
+          trueFalse: [
+            { id: 'l9-tf-1', q: 'Franz Boas supported cultural evolutionism and the comparative approach in anthropology.', ans: false, exp: 'Boas rejected both the comparative approach and cultural evolutionism, favoring Historical Particularism and the inductive method.' },
+            { id: 'l9-tf-2', q: 'Chinese foot binding (800 BC–1917) was a painful process done from ages 3 to 17 that retarded China’s economic development.', ans: true, exp: 'Slide 51 states women with lotus feet could not walk properly or do productive work, retarding the Chinese economy for ~2,500 years.' },
+            { id: 'l9-tf-3', q: 'In Hindu religion, Samsara is the law of cause and effect, and Karma is the law of reincarnation.', ans: false, exp: 'Samsara is the law of reincarnation, while Karma is the law of cause and effect.' },
+            { id: 'l9-tf-4', q: 'Shaving the eyebrows was the fashion of feminine beauty during the Renaissance.', ans: true, exp: 'Slide 71 shows this in Renaissance portraits like Leonardo’s Ginevra de’ Benci and Lady with an Ermine.' },
+            { id: 'l9-tf-5', q: 'In pre-colonial Philippines, tattoos were purely decorative and had no link to combat or social status.', ans: false, exp: 'Bodily markings were signs of status, beauty, family, pride, and signified acts of combat, courage, and strength.' }
+          ],
+          enumerations: [
+            {
+              id: 'l9-en-1',
+              q: 'Enumerate the 4 Goals of Hindu Life.',
+              ordered: false,
+              items: [
+                { label: 'Duty in family & society', accepted: ['Dharma'] },
+                { label: 'Wealth & power', accepted: ['Artha'] },
+                { label: 'Experience of pleasure', accepted: ['Kama'] },
+                { label: 'Spiritual release', accepted: ['Moksha'] }
+              ]
+            },
+            {
+              id: 'l9-en-2',
+              q: 'Enumerate the 4 Stages of Hindu Life in order.',
+              ordered: true,
+              items: [
+                { label: 'Stage 1', accepted: ['Pupil'] },
+                { label: 'Stage 2', accepted: ['Householder'] },
+                { label: 'Stage 3', accepted: ['Hermit'] },
+                { label: 'Stage 4', accepted: ['Wandering Beggar', 'Beggar'] }
+              ]
+            }
+          ],
+          explainIt: [
+            {
+              id: 'l9-ex-1',
+              q: 'What does "Beauty is in the (culturally conditioned) eye of the beholder" mean under Cultural Relativism?',
+              clue: 'Connect Franz Boas’s idea of culture shaping perception with examples like Suri, Padaung, or Renaissance eyebrows.',
+              exp: 'People do not judge beauty by one universal rule; instead, their society’s traditions, customs, and conventions condition how they perceive beauty—explaining why lip plates (Suri), neck rings (Padaung), lotus feet (China), or shaved eyebrows (Renaissance) are admired within their respective cultures.'
+            },
+            {
+              id: 'l9-ex-2',
+              q: 'How is physical pleasure (kama) reconciled with spiritual release (moksha) in Hindu culture?',
+              clue: 'Look at the Householder stage and the 4 Goals of Life.',
+              exp: 'In the Hindu worldview, experiencing kama (pleasure) during the Householder stage is one of the four necessary aims of life (alongside Dharma and Artha) that a person fulfills on the path toward eventual spiritual release (Moksha).'
+            }
+          ]
+        },
+
+        lec10: {
+          id: 'lec10',
+          tabLabel: 'Lec 10',
+          title: 'Lecture 10: Art and Psychology: Perception and Symbolism',
+          subtitle: 'Sources: Lecture 10 PDF (151 slides), Gestalt Reading, Freud (1916), Gale/Schopenhauer (1988) & Classroom Videos',
+          recap: [
+            'Gestalt Psychology (Law of Simplicity / Prägnanz): "Every stimulus is perceived in its simplest form" and "The whole is greater than the sum of its parts."',
+            'Key Gestalt principles: Figure & Ground (Mona Lisa, Malevich White on White = camouflage, Klein Monochrome Blue, Zen Minimalism vs. Ossorio Horror Vacui), Similarity (Riley), Proximity (Cézanne), Closure (Picasso), Objectification (Little Prince, Rabbit/Duck).',
+            'Perception of Space: Flat Projection (Egyptian art, Pollock) vs. Perspective Projection (nearer = bigger, farther = smaller). Views: Bird’s-eye (Nazca Lines, Ma Yuan), Eye-level (Constable, Van Gogh), Worm’s-eye; Linear (1/2/3/multi-point; Masaccio’s Trinity 1425 = first) & Atmospheric perspective.',
+            'Psychoanalysis (Freud = Subconscious Mind; Carl Jung = Collective Unconscious): Art reveals trauma (Kahlo, Dalí), childhood memory/desire (Chagall), and repressed desires (Freud’s 1910/1916 study of Leonardo da Vinci: Mona Lisa & Virgin and Child with St. Anne vulture).',
+            'Subliminal Suggestion & Escapism: Backmasking in slow rock (Stairway to Heaven, Hotel California) and Schopenhauer’s Escapist Theory of Music ("Music is a way of escape from the suffering of human life"; Gloomy Sunday, 1933).'
+          ],
+          notesHtml: `
+            <div class="note-section">
+              <h3>10.1 Gestalt Principles Applied to Visual Art</h3>
+              <p><strong>Law of Simplicity (Prägnanz):</strong> <em>"Every stimulus is perceived in its simplest form."</em> / <em>"The whole is greater than the sum of its parts."</em></p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Gestalt Principle</th><th>Definition</th><th>Slide Artworks / Examples</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Figure &amp; Ground</strong></td><td>Figure = positive space (focus); Ground = negative space.</td><td>Leonardo (<em>Mona Lisa</em>); Malevich (<em>Red Square</em>; <em>White on White</em> = Camouflage); Klein (<em>Monochrome Blue</em>, 1959 = figure identical to ground); Zen <em>Landscape</em> (Minimalism: less figure, more ground); <strong>Alfonso Ossorio</strong> (<em>Horror Vacui</em>: more figure, less ground).</td></tr>
+                    <tr><td><strong>Similarity</strong></td><td>Elements sharing shape, size, color, texture, or value belong together.</td><td>Bridget Riley, <em>Current</em></td></tr>
+                    <tr><td><strong>Proximity</strong></td><td>Objects close to one another appear to form a group.</td><td>Cézanne, <em>Still Life with Apples</em></td></tr>
+                    <tr><td><strong>Closure</strong></td><td>Mind connects elements that do not actually touch.</td><td>Picasso, <em>The Squirrel</em></td></tr>
+                    <tr><td><strong>Objectification / Categorical Aspection</strong></td><td>Visual form categorized as a represented thing (Osborn, 1990).</td><td>Gombrich; Saint-Exupéry’s <em>The Little Prince</em> (hat vs. boa digesting an elephant); Rabbit/Duck; Old woman/Young lady; Picasso’s <em>Portrait of Kahnweiler</em> (Analytic Cubism).</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="note-section">
+              <h3>10.2 Perception of Space: Projection &amp; Perspective</h3>
+              <ul>
+                <li><strong>Projection:</strong> Transporting a visual image onto the picture plane (e.g., <em>Camera Obscura</em>).</li>
+                <li><strong>Flat Projection:</strong> No depth (Pollock’s <em>Black and White</em>, 1952; Egyptian <em>Book of the Dead</em>, 2,500 BC; Bangles’ <em>Walk Like an Egyptian</em>; Picasso’s <em>Les Demoiselles d’Avignon</em>, 1907).</li>
+                <li><strong>Perspective Projection:</strong> Nearer = bigger, farther = smaller.
+                  <ul>
+                    <li><em>Bird’s Eye View (Horizon High):</em> Chinese Landscape (Tang 618 AD), Yuan Jian (<em>Penglai Shan</em>, 1708), Wyeth (<em>Christina’s World</em>), Berks (<em>Great Buffalo Herd Monument</em>, 1994), <em>Nazca Lines</em> (Peru, 450–650 AD, geoglyphs).</li>
+                    <li><em>Eye-Level View:</em> Constable (<em>Hay Wain</em>), Bierstadt (<em>Sierra Nevada</em>, 1898), Van Gogh (<em>Chair with a Pipe</em>), De Chirico (<em>The Quiet Town</em>, 1916).</li>
+                    <li><em>Linear Perspective:</em> 1-point (<strong>Masaccio</strong>, <em>The Trinity</em>, 1425 — first painting using linear perspective; Canaletto; <strong>José Honorato Lozano</strong>, 1862), 2-point, 3-point, Multi-point (Degas, <em>The Dance Class</em>; Dalí).</li>
+                    <li><em>No Perspective:</em> Persian painting (Bihzad, 1494; Aqa Mirak, 1524); Japanese <em>Nanban Screen</em> (16th c.).</li>
+                    <li><em>Atmospheric Perspective</em> &amp; <em>Organic Architecture</em> (Frank Lloyd Wright, <em>Fallingwater</em>, 1939).</li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+
+            <div class="note-section">
+              <h3>10.3 Psychoanalysis &amp; 10.4 Subliminal Suggestion / Escapism</h3>
+              <ul>
+                <li><strong>Sigmund Freud (1856–1939):</strong> Father of Psychoanalysis, <em>Subconscious Mind</em>. <strong>Carl Jung (1875–1961):</strong> <em>Collective Unconscious</em>.</li>
+                <li><strong>Artists &amp; Subconscious:</strong> Frida Kahlo (<em>The Dream</em> — trauma); Salvador Dalí (<em>The Dream</em>, <em>Daddy Longlegs</em>, <em>Composition with Boiled Beans</em>, <em>Face of a Great Masturbator</em>); Marc Chagall (<em>I and My Village</em> — childhood memory; <em>Self-Portrait with Seven Fingers</em> — subconscious desire).</li>
+                <li><strong>Freud on Leonardo da Vinci (1910/1916):</strong> Diagnosed Leonardo as a "repressed homosexual" (1476 sodomy accusation with Jacopo Saltarelli; assistant/model <strong>Salai</strong> in <em>John the Baptist</em> &amp; <em>Bacchus</em>). <strong>Lilian Schwartz</strong>’s digital alignment of Leonardo’s face with <em>Mona Lisa</em> (subconscious wish to be a woman). <em>Virgin and Child with St. Anne</em> (1510): hidden <strong>vulture</strong> linked to Egyptian goddess <strong>Mut</strong> and Leonardo’s cradle fantasy.</li>
+                <li><strong>Subliminal Suggestion:</strong> Ads (popcorn, cigarettes) &amp; Slow Rock backmasking (Led Zeppelin’s <em>Stairway to Heaven</em>; Eagles’ <em>Hotel California</em>).</li>
+                <li><strong>Escapist Theory of Music — Arthur Schopenhauer (1788–1860):</strong> Music is a way of escape from the suffering of human life (Real Life = pain → Music → Illusory Life = comfort). <em>"Without music life would be a mistake."</em> Example: Rezső Seress &amp; László Jávor, <em>Gloomy Sunday</em> (1933).</li>
+                <li><strong>Videos:</strong> <a href="https://youtu.be/6sG6cLiq5M0" target="_blank" rel="noopener">Gestalt Logo Design</a> | <a href="https://youtu.be/r8GgE4BYhyA" target="_blank" rel="noopener">Aerial Perspective</a> | <a href="https://youtu.be/PejccOXvX5U" target="_blank" rel="noopener">Salvador Dalí</a> | <a href="https://youtu.be/1dZ5BtZkIR4" target="_blank" rel="noopener">Millie Brown</a></li>
+              </ul>
+            </div>
+          `,
+          identifications: [
+            { id: 'l10-id-1', q: 'What Gestalt law states that "every stimulus is perceived in its simplest form" and "the whole is greater than the sum of its parts"?', a: 'Law of Simplicity (Law of Prägnanz)' },
+            { id: 'l10-id-2', q: 'Which painting style has "less figure, more ground" (Zen Landscape), and which has "more figure, less ground" (Alfonso Ossorio)?', a: 'Minimalism (Zen) vs. Horror Vacui (Alfonso Ossorio)' },
+            { id: 'l10-id-3', q: 'Which Malevich painting illustrates "Camouflage," where the white figure blends with the white ground?', a: 'White on White' },
+            { id: 'l10-id-4', q: 'Which Gestalt principle is shown in Bridget Riley’s Current, Cézanne’s Still Life with Apples, and Picasso’s The Squirrel (respectively)?', a: 'Similarity (Riley), Proximity (Cézanne), Closure (Picasso)' },
+            { id: 'l10-id-5', q: 'What is the first painting to apply linear perspective (1425)?', a: 'Masaccio, The Trinity (1425)' },
+            { id: 'l10-id-6', q: 'What are the giant ancient drawings on the earth’s surface in Peru (450–650 AD) shown as Bird’s-Eye View / Geoglyphs?', a: 'The Nazca Lines' },
+            { id: 'l10-id-7', q: 'Which 1939 work by Frank Lloyd Wright illustrates Organic Architecture?', a: 'Fallingwater' },
+            { id: 'l10-id-8', q: 'Who is the Father of Psychoanalysis (Subconscious Mind), and who proposed the Collective Unconscious?', a: 'Sigmund Freud (1856–1939) and Carl Jung (1875–1961)' },
+            { id: 'l10-id-9', q: 'Which computer scientist found that the facial features of Leonardo da Vinci and the Mona Lisa align digitally?', a: 'Lilian Schwartz' },
+            { id: 'l10-id-10', q: 'In Freud’s analysis of Virgin and Child with St. Anne (1510), what bird is linked to the Egyptian mother goddess Mut?', a: 'Vulture' },
+            { id: 'l10-id-11', q: 'Who was Leonardo da Vinci’s male servant and model for John the Baptist (1503) and Bacchus (1516)?', a: 'Salai (Gian Giacomo Caprotti da Oreno)' },
+            { id: 'l10-id-12', q: 'Which philosopher proposed the Escapist Theory of Music ("Music is a way of escape from the suffering of human life")?', a: 'Arthur Schopenhauer (1788–1860)' },
+            { id: 'l10-id-13', q: 'What 1933 song by Rezső Seress and László Jávor is cited in Lecture 10.4 alongside Schopenhauer?', a: 'Gloomy Sunday (1933)' }
+          ],
+          trueFalse: [
+            { id: 'l10-tf-1', q: 'In Gestalt Figure and Ground, "Figure" is negative space and "Ground" is positive space.', ans: false, exp: 'Figure is positive space (the focus at any given moment), and Ground is negative space (everything that is not figure).' },
+            { id: 'l10-tf-2', q: 'Egyptian painting (such as the Egyptian Book of the Dead, 2,500 BC) uses Perspective Projection.', ans: false, exp: 'Egyptian painting uses Flat Projection (no depth/perspective).' },
+            { id: 'l10-tf-3', q: 'Marc Chagall’s I and My Village represents childhood memory, while Self-Portrait with Seven Fingers represents subconscious desire.', ans: true, exp: 'Slides 114–115 explicitly pair I and My Village with Childhood Memory and Self-Portrait with Seven Fingers with Subconscious Desire.' },
+            { id: 'l10-tf-4', q: 'Persian painting (Bihzad, 1494) and Japanese Nanban Screens (16th c.) strictly apply linear perspective.', ans: false, exp: 'Slides 84–86 show Persian painting and Japanese Nanban screens as having no application of linear perspective.' },
+            { id: 'l10-tf-5', q: 'According to Schopenhauer, music provides an illusory life of comfort and pleasure to escape the suffering and pain of real life.', ans: true, exp: 'Slide 148 diagrams Real Life (suffering, pain) → Music → Illusory Life (comfort, pleasure).' }
+          ],
+          enumerations: [
+            {
+              id: 'l10-en-1',
+              q: 'Enumerate the 5 Gestalt Principles covered in Lecture 10.1 (excluding the overarching Law of Simplicity).',
+              ordered: false,
+              items: [
+                { label: 'Principle 1', accepted: ['Figure and Ground', 'Figure & Ground', 'Figure-Ground'] },
+                { label: 'Principle 2', accepted: ['Similarity'] },
+                { label: 'Principle 3', accepted: ['Proximity'] },
+                { label: 'Principle 4', accepted: ['Closure'] },
+                { label: 'Principle 5', accepted: ['Objectification', 'Categorical Aspection', 'Objectification or Categorical Aspection'] }
+              ]
+            },
+            {
+              id: 'l10-en-2',
+              q: 'Enumerate the 3 Perspective Views based on horizon height.',
+              ordered: false,
+              items: [
+                { label: 'Horizon High', accepted: ["Bird's Eye View", 'Birds Eye View', 'Bird’s-Eye View'] },
+                { label: 'Middle', accepted: ['Eye-Level View', 'Eye Level View'] },
+                { label: 'Horizon Low', accepted: ["Worm's Eye View", 'Worms Eye View', 'Worm’s-Eye View'] }
+              ]
+            }
+          ],
+          explainIt: [
+            {
+              id: 'l10-ex-1',
+              q: 'Compare Minimalism (Zen Landscape) and Horror Vacui (Alfonso Ossorio) using Gestalt Figure and Ground.',
+              clue: 'Think about the ratio of positive space (figure) to negative space (ground).',
+              exp: 'Minimalism uses less figure and more ground (abundant negative/empty space), whereas Horror Vacui ("fear of empty space") fills the canvas with more figure and very little ground.'
+            },
+            {
+              id: 'l10-ex-2',
+              q: 'Why does Freud use the Mona Lisa and Virgin and Child with St. Anne to psychoanalyze Leonardo da Vinci?',
+              clue: 'Connect Lilian Schwartz’s alignment finding and the Egyptian goddess Mut’s vulture.',
+              exp: 'Freud argued art expresses an artist’s subconscious. Lilian Schwartz’s digital alignment suggests Mona Lisa was Leonardo’s subconscious wish to realize himself as a woman; in Virgin and Child with St. Anne, Freud linked the hidden vulture shape to the Egyptian mother goddess Mut and Leonardo’s infancy fantasy as a sign of repressed homosexuality.'
+            }
+          ]
+        }
+      };
+
+      // =========================================================================
+      // MOCK EXAM DATA (GROUNDED IN LECTURES 7–10)
+      // =========================================================================
+      const MOCK_EXAM = {
+        wordBank: [
+          'Hylomorphism', 'Golden Ratio', 'Franz Boas', 'Kulintang',
+          'Singkil', 'Binatbatan', 'Samsara', 'Moksha',
+          'Boxer Codex', 'Horror Vacui', 'Masaccio', 'Arthur Schopenhauer',
+          'Guido de Arezzo', 'Vatsyayana', 'Marcus Vitruvius'
+        ],
+        identification: [
+          { id: 'mx-id-1', q: 'The Aristotelian-Thomistic theory that every thing is composed of Substantial Form and Prime Matter:', ans: 'Hylomorphism' },
+          { id: 'mx-id-2', q: 'The Maranao royal dance featured in Lecture 7 Video 2:', ans: 'Singkil' },
+          { id: 'mx-id-3', q: 'The Ilocano occupational folk dance from Ilocos Norte featured in Lecture 7 Video 1:', ans: 'Binatbatan' },
+          { id: 'mx-id-4', q: 'Along with the agong, this percussive ensemble drives the cyclical progressions of Mindanao dances:', ans: 'Kulintang' },
+          { id: 'mx-id-5', q: 'Roman architect whose De Architectura (15 BC) inspired Leonardo’s Vitruvian Man:', ans: 'Marcus Vitruvius' },
+          { id: 'mx-id-6', q: 'The 1.618 geometric proportion applied to the Parthenon, Mona Lisa, and Apple logo:', ans: 'Golden Ratio' },
+          { id: 'mx-id-7', q: 'Monk who composed Ut queant laxis, the source of do-re-mi-fa-sol-la-ti:', ans: 'Guido de Arezzo' },
+          { id: 'mx-id-8', q: 'Anthropologist who founded Cultural Relativism and Historical Particularism:', ans: 'Franz Boas' },
+          { id: 'mx-id-9', q: 'The Hindu law of reincarnation:', ans: 'Samsara' },
+          { id: 'mx-id-10', q: 'The Hindu goal of spiritual release:', ans: 'Moksha' },
+          { id: 'mx-id-11', q: 'Compiler of the Kama Sutra (200 AD):', ans: 'Vatsyayana' },
+          { id: 'mx-id-12', q: '1590 manuscript illustrating tattooed Filipinos ("Las Islas de los Pintados"):', ans: 'Boxer Codex' },
+          { id: 'mx-id-13', q: 'Painting style with more figure and less ground, exemplified by Alfonso Ossorio:', ans: 'Horror Vacui' },
+          { id: 'mx-id-14', q: 'Renaissance painter of The Trinity (1425), the first painting to use linear perspective:', ans: 'Masaccio' },
+          { id: 'mx-id-15', q: 'Philosopher behind the Escapist Theory of Music:', ans: 'Arthur Schopenhauer' }
+        ],
+        trueFalse: [
+          { id: 'mx-tf-1', q: 'In Aesthetic Formalism, Dalí’s Galatea of the Spheres (1952) is considered beautiful because it has both order and structure.', ans: false, exp: 'It has order but no structure, so Aesthetic Formalism classifies it as ugly.' },
+          { id: 'mx-tf-2', q: 'In Vitruvian Man, the navel is the center of the Circle (spiritual), and the genital is the center of the Square (material).', ans: true, exp: 'Slides 37–44 explicitly map Circle → Spiritual (navel) and Square → Material (genital).' },
+          { id: 'mx-tf-3', q: 'The Suri people of Africa use neck-stretching spiral rings as their standard of female beauty.', ans: false, exp: 'The Suri people use lower lip plates; the Padaung people of Myanmar use spiral neck rings.' },
+          { id: 'mx-tf-4', q: 'Gestalt’s Law of Prägnanz states that every stimulus is perceived in its simplest form.', ans: true, exp: 'Lecture 10.1 Slide 6 defines the Law of Simplicity / Prägnanz this way.' },
+          { id: 'mx-tf-5', q: 'Flat projection is used in traditional Egyptian painting such as the Egyptian Book of the Dead.', ans: true, exp: 'Lecture 10.2 Slides 42–46 show Egyptian painting as Flat Projection.' }
+        ],
+        enumerations: [
+          {
+            id: 'mx-en-1',
+            q: 'Enumerate the 3 defining characteristics of Mindanao dances (Lecture 7 Epilogue).',
+            ordered: false,
+            items: [
+              { label: 'Form', accepted: ['Curvilinear, Spiral, and Serpentine Forms', 'Curvilinear spiral and serpentine forms'] },
+              { label: 'Posture', accepted: ['Hyper-Articulated Upper Body and Grounded Postures', 'Hyper-articulated upper body and grounded postures'] },
+              { label: 'Progression', accepted: ['Cyclical and Hypnotic Progressions', 'Cyclical and hypnotic progressions'] }
+            ]
+          },
+          {
+            id: 'mx-en-2',
+            q: 'Enumerate the 4 Goals of Hindu Life (Lecture 9.3).',
+            ordered: false,
+            items: [
+              { label: 'Goal 1', accepted: ['Dharma'] },
+              { label: 'Goal 2', accepted: ['Artha'] },
+              { label: 'Goal 3', accepted: ['Kama'] },
+              { label: 'Goal 4', accepted: ['Moksha'] }
+            ]
+          }
+        ],
+        shortAnswer: [
+          {
+            id: 'mx-sa-1',
+            q: 'Briefly explain why Chinese foot binding (Lotus Feet) is an example of Cultural Relativism and how it affected China’s economy.',
+            clue: 'Mention how beauty standards are culturally conditioned and what happened to women’s mobility.',
+            exp: 'Within traditional China (800 BC–1917), 4-inch bound feet (Golden Lotus) were a culturally conditioned symbol of beauty and social status, even though outsiders view it as painful. Because women with lotus feet could not walk properly or do productive labor, it retarded China’s economic development for ~2,500 years.'
+          }
+        ]
+      };
+
+      // =========================================================================
+      // STATE & PERSISTENCE
+      // =========================================================================
+      const defaultState = {
+        theme: 'light',
+        activeTopTab: 'lec7',
+        subTabs: { lec7: 'practice', lec8: 'practice', lec9: 'practice', lec10: 'practice' },
+        done: {},
+        flagged: {},
+        overrides: {},
+        flaggedOnly: { lec7: false, lec8: false, lec9: false, lec10: false, master: false },
+        masterFilter: 'all',
+        exam: { idInputs: {}, tfAnswers: {}, enumInputs: {}, checked: false }
+      };
+
+      let state = loadState();
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(defaultState));
+          const parsed = JSON.parse(raw);
+          return Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed, {
+            subTabs: Object.assign({}, defaultState.subTabs, parsed.subTabs || {}),
+            flaggedOnly: Object.assign({}, defaultState.flaggedOnly, parsed.flaggedOnly || {}),
+            exam: Object.assign({}, defaultState.exam, parsed.exam || {})
+          });
+        } catch (e) {
+          return JSON.parse(JSON.stringify(defaultState));
+        }
+      }
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      // Runtime transient UI state (shuffles, revealed answers, rapid-fire)
+      const revealed = {};
+      const clueShown = {};
+      const tfFeedback = {};
+      const enumResults = {};
+      const shuffledOrder = {};
+      let focusedExamInputId = null;
+
+      // =========================================================================
+      // STRING NORMALIZATION & TYPO TOLERANCE
+      // =========================================================================
+      function normalizeStr(s) {
+        return String(s || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/[^a-z0-9\s]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function levenshtein(a, b) {
+        const m = a.length, n = b.length;
+        if (!m) return n;
+        if (!n) return m;
+        const dp = Array.from({ length: m + 1 }, (_, i) => [i]);
+        for (let j = 1; j <= n; j++) dp[0][j] = j;
+        for (let i = 1; i <= m; i++) {
+          for (let j = 1; j <= n; j++) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+          }
+        }
+        return dp[m][n];
+      }
+
+      function isFuzzyMatch(userInput, acceptedList) {
+        const u = normalizeStr(userInput);
+        if (!u) return false;
+        for (const acc of acceptedList) {
+          const a = normalizeStr(acc);
+          if (u === a) return true;
+          const maxDist = a.length <= 5 ? 1 : 2;
+          if (levenshtein(u, a) <= maxDist) return true;
+        }
+        return false;
+      }
+
+      // =========================================================================
+      // PROGRESS HELPERS
+      // =========================================================================
+      function getLectureCardIds(lecKey) {
+        const lec = LECTURES[lecKey];
+        if (!lec) return [];
+        return [
+          ...lec.identifications.map(x => x.id),
+          ...lec.trueFalse.map(x => x.id),
+          ...lec.enumerations.map(x => x.id),
+          ...lec.explainIt.map(x => x.id)
+        ];
+      }
+
+      function getProgressStats() {
+        const sections = {};
+        let total = 0, done = 0;
+        for (const key of ['lec7', 'lec8', 'lec9', 'lec10']) {
+          const ids = getLectureCardIds(key);
+          const d = ids.filter(id => state.done[id]).length;
+          sections[key] = { done: d, total: ids.length, completed: ids.length > 0 && d === ids.length };
+          total += ids.length;
+          done += d;
+        }
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        return { total, done, pct, sections };
+      }
+
+      function getScrollPct() {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        if (max <= 0) return 0;
+        return Math.min(100, Math.max(0, Math.round((window.scrollY / max) * 100)));
+      }
+
+      function updateProgressUI() {
+        const stats = getProgressStats();
+        const toggleBtn = document.getElementById('sideToggleBtn');
+        if (toggleBtn) toggleBtn.textContent = `Cards ${stats.done}/${stats.total}`;
+
+        const sideBody = document.getElementById('sidePanelBody');
+        if (sideBody) {
+          sideBody.innerHTML = `
+            <div class="side-stat">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                <strong>Cards Answered</strong>
+                <span>${stats.done} / ${stats.total} (${stats.pct}%)</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${stats.pct}%"></div></div>
+            </div>
+            <div class="side-stat">
+              <strong>Per-Lecture Counts</strong>
+              <ul style="margin:8px 0 0;padding-left:18px;">
+                ${['lec7', 'lec8', 'lec9', 'lec10'].map(k => {
+                  const s = stats.sections[k];
+                  return `<li>${LECTURES[k].tabLabel}: <strong>${s.done}/${s.total}</strong> ${s.completed ? '<span class="badge badge-done">Completed</span>' : ''}</li>`;
+                }).join('')}
+              </ul>
+            </div>
+            <div class="side-stat">
+              <strong>Scroll Progress:</strong> <span id="sideScrollPct">${getScrollPct()}%</span>
+            </div>
+            <button type="button" class="btn-danger" id="sideRestartBtn" style="width:100%;justify-content:center;">↻ Restart Progress</button>
+          `;
+          const srb = document.getElementById('sideRestartBtn');
+          if (srb) srb.onclick = confirmRestartProgress;
+        }
+      }
+
+      function confirmRestartProgress() {
+        if (window.confirm('Reset all Done badges, Flags, and Enumeration overrides?')) {
+          state.done = {};
+          state.flagged = {};
+          state.overrides = {};
+          saveState();
+          renderAll();
+        }
+      }
+
+      // =========================================================================
+      // RENDERING: TOP TABS & THEME
+      // =========================================================================
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        const btn = document.getElementById('themeToggleBtn');
+        if (btn) btn.textContent = state.theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+      }
+
+      function renderTopTabs() {
+        const nav = document.getElementById('topTabs');
+        const stats = getProgressStats();
+        const tabs = [
+          { id: 'lec7', label: 'Lec 7', special: false },
+          { id: 'lec8', label: 'Lec 8', special: false },
+          { id: 'lec9', label: 'Lec 9', special: false },
+          { id: 'lec10', label: 'Lec 10', special: false },
+          { id: 'lec11', label: 'Lec 11', special: false },
+          { id: 'master', label: '⚡ Master Drill', special: true },
+          { id: 'exam', label: '📝 Mock Exam', special: true }
+        ];
+        nav.innerHTML = tabs.map(t => {
+          const isAct = state.activeTopTab === t.id;
+          const sec = stats.sections[t.id];
+          const pill = sec && sec.completed ? `<span class="pill-done">Completed</span>` : '';
+          return `<button type="button" role="tab" class="top-tab ${t.special ? 'special' : ''} ${isAct ? 'active' : ''}" data-tab="${t.id}">${t.label}${pill}</button>`;
+        }).join('');
+        nav.querySelectorAll('.top-tab').forEach(btn => {
+          btn.onclick = () => {
+            state.activeTopTab = btn.dataset.tab;
+            saveState();
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          };
+        });
+      }
+
+      // =========================================================================
+      // CARD RENDERERS
+      // =========================================================================
+      function renderCardHeader(item, lecLabel, typeLabel) {
+        const isDone = !!state.done[item.id];
+        const isFlag = !!state.flagged[item.id];
+        return `
+          <div class="card-head">
+            <div class="card-meta">
+              <span class="badge badge-lec">${lecLabel}</span>
+              <span class="badge">${typeLabel}</span>
+              ${isDone ? '<span class="badge badge-done">✓ Done</span>' : ''}
+              ${isFlag ? '<span class="badge badge-flag">⚑ Flagged</span>' : ''}
+            </div>
+            <div style="display:flex;gap:5px;">
+              <button type="button" class="btn-sm js-flag-btn" data-id="${item.id}" title="Flag for review">${isFlag ? '⚑' : '⚐'}</button>
+              <button type="button" class="btn-sm ${isDone ? 'btn-mint' : ''} js-done-btn" data-id="${item.id}">${isDone ? 'Done' : 'Mark Done'}</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderIdentificationCard(item, lecLabel) {
+        const show = !!revealed[item.id];
+        return `
+          <div class="card ${state.done[item.id] ? 'is-done' : ''}">
+            ${renderCardHeader(item, lecLabel, 'Identification')}
+            <div class="card-q">${item.q}</div>
+            <div>
+              <button type="button" class="btn-sm js-reveal-btn" data-id="${item.id}">${show ? 'Hide Answer' : 'Reveal Answer'}</button>
+            </div>
+            ${show ? `<div class="answer-box">${item.a}</div>` : ''}
+          </div>
+        `;
+      }
+
+      function renderTrueFalseCard(item, lecLabel) {
+        const fb = tfFeedback[item.id];
+        let fbHtml = '';
+        if (fb) {
+          const cls = fb.correct ? 'answer-box' : 'err-box';
+          const prefix = fb.correct ? '✓ Correct!' : `✗ Incorrect (Answer: ${item.ans ? 'True' : 'False'}).`;
+          fbHtml = `<div class="${cls}"><strong>${prefix}</strong> ${item.exp}</div>`;
+        }
+        return `
+          <div class="card ${state.done[item.id] ? 'is-done' : ''}">
+            ${renderCardHeader(item, lecLabel, 'True or False')}
+            <div class="card-q">${item.q}</div>
+            <div class="tf-actions">
+              <button type="button" class="tf-btn js-tf-btn ${fb && fb.chosen === true ? (fb.correct ? 'btn-mint' : 'btn-danger') : ''}" data-id="${item.id}" data-val="true">True</button>
+              <button type="button" class="tf-btn js-tf-btn ${fb && fb.chosen === false ? (fb.correct ? 'btn-mint' : 'btn-danger') : ''}" data-id="${item.id}" data-val="false">False</button>
+            </div>
+            ${fbHtml}
+          </div>
+        `;
+      }
+
+      function renderEnumerationCard(item, lecLabel) {
+        const res = enumResults[item.id];
+        return `
+          <div class="card ${state.done[item.id] ? 'is-done' : ''}">
+            ${renderCardHeader(item, lecLabel, item.ordered ? 'Enumeration (Ordered)' : 'Enumeration (Unordered)')}
+            <div class="card-q">${item.q}</div>
+            <div class="enum-inputs">
+              ${item.items.map((sub, idx) => {
+                const inputKey = `${item.id}_${idx}`;
+                const val = (res && res.values[idx]) || '';
+                const isOv = !!state.overrides[inputKey];
+                const isOk = isOv || (res && res.status[idx] === true);
+                const isBad = !isOv && res && res.status[idx] === false;
+                return `
+                  <div class="enum-row">
+                    <input type="text" class="enum-input ${isOk ? 'correct' : isBad ? 'wrong' : ''}" data-enum="${item.id}" data-idx="${idx}" placeholder="${sub.label}" value="${escapeHtml(val)}" />
+                    ${isBad ? `<button type="button" class="btn-sm js-override-btn" data-key="${inputKey}" data-parent="${item.id}">Mark as correct</button>` : ''}
+                    ${isOv ? `<span class="badge badge-done">Overridden ✓</span>` : ''}
+                  </div>
+                  ${isBad ? `<div class="muted" style="font-size:0.78rem;">Expected: <strong>${sub.accepted[0]}</strong></div>` : ''}
+                `;
+              }).join('')}
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-accent btn-sm js-check-enum" data-id="${item.id}">Check Answers</button>
+              <button type="button" class="btn-sm js-reveal-enum" data-id="${item.id}">${revealed[item.id] ? 'Hide Key' : 'Show Key'}</button>
+            </div>
+            ${revealed[item.id] ? `<div class="answer-box"><strong>Answer Key:</strong> ${item.items.map(s => s.accepted[0]).join(' • ')}</div>` : ''}
+          </div>
+        `;
+      }
+
+      function renderExplainCard(item, lecLabel) {
+        const hasClue = !!clueShown[item.id];
+        const hasExp = !!revealed[item.id];
+        return `
+          <div class="card ${state.done[item.id] ? 'is-done' : ''}">
+            ${renderCardHeader(item, lecLabel, 'Explain It (2-Stage)')}
+            <div class="card-q">${item.q}</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-sm js-clue-btn" data-id="${item.id}">${hasClue ? 'Hide Key Clue' : '1. Key Clue'}</button>
+              <button type="button" class="btn-sm btn-accent js-reveal-btn" data-id="${item.id}">${hasExp ? 'Hide Explanation' : '2. Full Explanation'}</button>
+            </div>
+            ${hasClue ? `<div class="clue-box"><strong>Key Clue:</strong> ${item.clue}</div>` : ''}
+            ${hasExp ? `<div class="answer-box"><strong>Full Explanation:</strong> ${item.exp}</div>` : ''}
+          </div>
+        `;
+      }
+
+      // =========================================================================
+      // LECTURE VIEW RENDERER
+      // =========================================================================
+      function renderModuleBar() {
+        const stats = getProgressStats();
+        return `
+          <div class="module-bar">
+            <div>
+              <strong>Module Progress:</strong> ${stats.done} / ${stats.total} cards done (${stats.pct}%)
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${stats.pct}%"></div></div>
+            <button type="button" class="btn-sm btn-danger" id="modRestartBtn">↻ Restart</button>
+          </div>
+        `;
+      }
+
+      function getOrderedItems(list, key, filterFlagged) {
+        let arr = list.slice();
+        if (shuffledOrder[key]) {
+          const orderMap = new Map(shuffledOrder[key].map((id, i) => [id, i]));
+          arr.sort((a, b) => (orderMap.get(a.id) ?? 999) - (orderMap.get(b.id) ?? 999));
+        }
+        if (filterFlagged) {
+          arr = arr.filter(x => state.flagged[x.id]);
+        }
+        return arr;
+      }
+
+      function renderLectureView(lecKey) {
+        const lec = LECTURES[lecKey];
+        const sub = state.subTabs[lecKey] || 'practice';
+        const fOnly = !!state.flaggedOnly[lecKey];
+
+        const subTabsHtml = `
+          <div class="sub-tabs">
+            <button type="button" class="sub-tab ${sub === 'practice' ? 'active' : ''}" data-sub="practice">Practice Cards</button>
+            <button type="button" class="sub-tab ${sub === 'notes' ? 'active' : ''}" data-sub="notes">Notes (Learn)</button>
+            <button type="button" class="sub-tab ${sub === 'explain' ? 'active' : ''}" data-sub="explain">Explain It</button>
+            <button type="button" class="sub-tab ${sub === 'all' ? 'active' : ''}" data-sub="all">All Together</button>
+          </div>
+        `;
+
+        const notesBlock = `
+          <div class="recap-box">
+            <h3>5-Line Quick Recap — ${lec.tabLabel}</h3>
+            <ol>${lec.recap.map(line => `<li>${line}</li>`).join('')}</ol>
+          </div>
+          ${lec.notesHtml}
+        `;
+
+        const idsList = getOrderedItems(lec.identifications, `${lecKey}_id`, fOnly);
+        const tfList = getOrderedItems(lec.trueFalse, `${lecKey}_tf`, fOnly);
+        const enList = getOrderedItems(lec.enumerations, `${lecKey}_en`, fOnly);
+        const exList = getOrderedItems(lec.explainIt, `${lecKey}_ex`, fOnly);
+
+        const practiceToolbar = `
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <button type="button" class="btn-contrast js-shuffle-lec" data-lec="${lecKey}">🔀 Shuffle</button>
+              <button type="button" class="${fOnly ? 'btn-accent' : ''} js-flag-filter" data-scope="${lecKey}">⚑ Flagged / Missed Only</button>
+              <button type="button" class="btn-mint js-rapid-start" data-scope="${lecKey}">⚡ Rapid-Fire Recall (1-by-1)</button>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="btn-sm js-show-all" data-lec="${lecKey}">Show All Answers</button>
+              <button type="button" class="btn-sm js-hide-all" data-lec="${lecKey}">Hide All</button>
+            </div>
+          </div>
+        `;
+
+        const practiceBlock = `
+          ${practiceToolbar}
+          <div class="section-title"><span>Identification (${idsList.length})</span></div>
+          ${idsList.length ? `<div class="card-grid">${idsList.map(x => renderIdentificationCard(x, lec.tabLabel)).join('')}</div>` : '<p class="muted">No cards match the current filter.</p>'}
+
+          <div class="section-title"><span>True or False (${tfList.length})</span></div>
+          ${tfList.length ? `<div class="card-grid">${tfList.map(x => renderTrueFalseCard(x, lec.tabLabel)).join('')}</div>` : '<p class="muted">No cards match the current filter.</p>'}
+
+          <div class="section-title"><span>Enumeration (${enList.length})</span></div>
+          ${enList.length ? `<div class="card-grid">${enList.map(x => renderEnumerationCard(x, lec.tabLabel)).join('')}</div>` : '<p class="muted">No cards match the current filter.</p>'}
+        `;
+
+        const explainBlock = `
+          <div class="section-title"><span>Concept &amp; Short-Answer Drills (2-Stage Reveal)</span></div>
+          ${exList.length ? `<div class="card-grid">${exList.map(x => renderExplainCard(x, lec.tabLabel)).join('')}</div>` : '<p class="muted">No cards match the current filter.</p>'}
+        `;
+
+        let bodyHtml = '';
+        if (sub === 'practice') bodyHtml = practiceBlock;
+        else if (sub === 'notes') bodyHtml = notesBlock;
+        else if (sub === 'explain') bodyHtml = explainBlock;
+        else bodyHtml = notesBlock + practiceBlock + explainBlock;
+
+        return `
+          ${renderModuleBar()}
+          <h2 style="margin:0 0 4px;">${lec.title}</h2>
+          <p class="muted" style="margin:0 0 14px;">${lec.subtitle}</p>
+          ${subTabsHtml}
+          ${bodyHtml}
+        `;
+      }
+
+      // =========================================================================
+      // LECTURE 11 PLACEHOLDER (STRICT SOURCE RULE)
+      // =========================================================================
+      function renderLec11View() {
+        return `
+          ${renderModuleBar()}
+          <div class="note-section">
+            <h2 style="margin:0 0 8px;">Lecture 11: Pending Source Materials</h2>
+            <p>The attached Google Drive folder currently contains materials for <strong>Lectures 7–10 only</strong> (no Lecture 11 PDFs or Classroom video links were provided).</p>
+            <p class="muted">Per the strict source-only rule, no outside material has been added here. Lecture 11 is excluded from Master Drill, Mock Exam, and module completion counts so your progress on Lectures 7–10 can reach 100%.</p>
+          </div>
+        `;
+      }
+
+      // =========================================================================
+      // MASTER DRILL VIEW
+      // =========================================================================
+      function renderMasterDrillView() {
+        const filterLec = state.masterFilter || 'all';
+        const fOnly = !!state.flaggedOnly.master;
+        const keys = filterLec === 'all' ? ['lec7', 'lec8', 'lec9', 'lec10'] : [filterLec];
+
+        let allId = [], allTf = [], allEn = [], allEx = [];
+        keys.forEach(k => {
+          const l = LECTURES[k];
+          allId.push(...l.identifications.map(x => ({ ...x, lecLabel: l.tabLabel })));
+          allTf.push(...l.trueFalse.map(x => ({ ...x, lecLabel: l.tabLabel })));
+          allEn.push(...l.enumerations.map(x => ({ ...x, lecLabel: l.tabLabel })));
+          allEx.push(...l.explainIt.map(x => ({ ...x, lecLabel: l.tabLabel })));
+        });
+
+        allId = getOrderedItems(allId, 'master_id', fOnly);
+        allTf = getOrderedItems(allTf, 'master_tf', fOnly);
+        allEn = getOrderedItems(allEn, 'master_en', fOnly);
+        allEx = getOrderedItems(allEx, 'master_ex', fOnly);
+
+        return `
+          ${renderModuleBar()}
+          <h2 style="margin:0 0 6px;">⚡ Master Drill (Lectures 7–10)</h2>
+          <p class="muted" style="margin:0 0 12px;">Cross-lecture mixed practice with Shuffle, Flagged/Missed filter, and Rapid-Fire Recall.</p>
+          <div class="toolbar">
+            <div class="toolbar-group">
+              ${['all', 'lec7', 'lec8', 'lec9', 'lec10'].map(f => `
+                <button type="button" class="btn-sm ${filterLec === f ? 'btn-accent' : ''} js-master-filter" data-filter="${f}">${f === 'all' ? 'All (7–10)' : LECTURES[f].tabLabel}</button>
+              `).join('')}
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="btn-contrast js-shuffle-master">🔀 Shuffle All</button>
+              <button type="button" class="${fOnly ? 'btn-accent' : ''} js-flag-filter" data-scope="master">⚑ Flagged / Missed Only</button>
+              <button type="button" class="btn-mint js-rapid-start" data-scope="master">⚡ Rapid-Fire Recall</button>
+            </div>
+          </div>
+
+          <div class="section-title"><span>Identification (${allId.length})</span></div>
+          <div class="card-grid">${allId.map(x => renderIdentificationCard(x, x.lecLabel)).join('') || '<p class="muted">No cards match.</p>'}</div>
+
+          <div class="section-title"><span>True or False (${allTf.length})</span></div>
+          <div class="card-grid">${allTf.map(x => renderTrueFalseCard(x, x.lecLabel)).join('') || '<p class="muted">No cards match.</p>'}</div>
+
+          <div class="section-title"><span>Enumeration (${allEn.length})</span></div>
+          <div class="card-grid">${allEn.map(x => renderEnumerationCard(x, x.lecLabel)).join('') || '<p class="muted">No cards match.</p>'}</div>
+
+          <div class="section-title"><span>Explain It Drills (${allEx.length})</span></div>
+          <div class="card-grid">${allEx.map(x => renderExplainCard(x, x.lecLabel)).join('') || '<p class="muted">No cards match.</p>'}</div>
+        `;
+      }
+
+      // =========================================================================
+      // MOCK EXAM VIEW (WORD BANK + SCOREBOARD)
+      // =========================================================================
+      function computeExamScore() {
+        let answered = 0, correct = 0;
+        const total = MOCK_EXAM.identification.length + MOCK_EXAM.trueFalse.length +
+          MOCK_EXAM.enumerations.reduce((s, e) => s + e.items.length, 0);
+
+        MOCK_EXAM.identification.forEach(item => {
+          const val = state.exam.idInputs[item.id] || '';
+          if (val.trim()) answered++;
+          if (isFuzzyMatch(val, [item.ans])) correct++;
+        });
+        MOCK_EXAM.trueFalse.forEach(item => {
+          const chosen = state.exam.tfAnswers[item.id];
+          if (chosen === true || chosen === false) answered++;
+          if (chosen === item.ans) correct++;
+        });
+        MOCK_EXAM.enumerations.forEach(en => {
+          en.items.forEach((sub, idx) => {
+            const k = `${en.id}_${idx}`;
+            const val = state.exam.enumInputs[k] || '';
+            if (val.trim()) answered++;
+            if (state.overrides[k] || isFuzzyMatch(val, sub.accepted)) correct++;
+          });
+        });
+        return { answered, correct, total, pct: total ? Math.round((correct / total) * 100) : 0 };
+      }
+
+      function renderMockExamView() {
+        const sc = computeExamScore();
+        const usedTerms = new Set(Object.values(state.exam.idInputs).map(v => normalizeStr(v)).filter(Boolean));
+
+        return `
+          <div class="exam-scoreboard">
+            <div>
+              <strong style="font-size:1rem;">📝 Mock Exam Scoreboard</strong>
+              <div class="muted">Answered: <strong>${sc.answered}/${sc.total}</strong> • Score: <strong>${sc.correct}/${sc.total} (${sc.pct}%)</strong></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-accent" id="examCheckBtn">Check All</button>
+              <button type="button" class="btn-danger" id="examResetBtn">Reset Exam</button>
+            </div>
+          </div>
+
+          <div class="section-title"><span>Part I: Identification with Clickable Word Bank (15 pts)</span></div>
+          <p class="muted" style="margin:0 0 8px;">Tap an input box (or leave unfocused to fill the next empty box), then tap a term in the Word Bank.</p>
+          <div class="word-bank" id="wordBank">
+            ${MOCK_EXAM.wordBank.map(term => {
+              const isUsed = usedTerms.has(normalizeStr(term));
+              return `<button type="button" class="wb-chip ${isUsed ? 'used' : ''}" data-term="${escapeHtml(term)}">${term}</button>`;
+            }).join('')}
+          </div>
+          <div class="card-grid">
+            ${MOCK_EXAM.identification.map((item, idx) => {
+              const val = state.exam.idInputs[item.id] || '';
+              const checked = state.exam.checked;
+              const isOk = checked && isFuzzyMatch(val, [item.ans]);
+              const isBad = checked && !isOk;
+              return `
+                <div class="card">
+                  <div class="card-q">${idx + 1}. ${item.q}</div>
+                  <div class="enum-row">
+                    <input type="text" class="enum-input js-exam-id-input ${isOk ? 'correct' : isBad ? 'wrong' : ''}" data-id="${item.id}" value="${escapeHtml(val)}" placeholder="Type or click Word Bank..." />
+                    ${val ? `<button type="button" class="btn-sm js-exam-clear" data-id="${item.id}" title="Clear">✕</button>` : ''}
+                  </div>
+                  ${isBad ? `<div class="muted" style="font-size:0.8rem;">Correct: <strong>${item.ans}</strong></div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="section-title"><span>Part II: True or False (5 pts)</span></div>
+          <div class="card-grid">
+            ${MOCK_EXAM.trueFalse.map((item, idx) => {
+              const chosen = state.exam.tfAnswers[item.id];
+              const checked = state.exam.checked;
+              const isOk = checked && chosen === item.ans;
+              const isBad = checked && chosen !== item.ans;
+              return `
+                <div class="card">
+                  <div class="card-q">${idx + 1}. ${item.q}</div>
+                  <div class="tf-actions">
+                    <button type="button" class="tf-btn js-exam-tf ${chosen === true ? 'btn-accent' : ''}" data-id="${item.id}" data-val="true">True</button>
+                    <button type="button" class="tf-btn js-exam-tf ${chosen === false ? 'btn-accent' : ''}" data-id="${item.id}" data-val="false">False</button>
+                  </div>
+                  ${checked ? `<div class="${isOk ? 'answer-box' : 'err-box'}"><strong>${isOk ? '✓ Correct!' : `✗ Answer: ${item.ans ? 'True' : 'False'}.`}</strong> ${item.exp}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="section-title"><span>Part III: Enumeration &amp; Short Answer</span></div>
+          <div class="card-grid">
+            ${MOCK_EXAM.enumerations.map(en => {
+              const checked = state.exam.checked;
+              return `
+                <div class="card">
+                  <div class="card-q">${en.q}</div>
+                  <div class="enum-inputs">
+                    ${en.items.map((sub, idx) => {
+                      const k = `${en.id}_${idx}`;
+                      const val = state.exam.enumInputs[k] || '';
+                      const isOv = !!state.overrides[k];
+                      const isOk = checked && (isOv || isFuzzyMatch(val, sub.accepted));
+                      const isBad = checked && !isOk;
+                      return `
+                        <div class="enum-row">
+                          <input type="text" class="enum-input js-exam-enum ${isOk ? 'correct' : isBad ? 'wrong' : ''}" data-key="${k}" placeholder="${sub.label}" value="${escapeHtml(val)}" />
+                          ${isBad ? `<button type="button" class="btn-sm js-override-btn" data-key="${k}" data-parent="${en.id}">Mark as correct</button>` : ''}
+                        </div>
+                        ${isBad ? `<div class="muted" style="font-size:0.78rem;">Expected: <strong>${sub.accepted[0]}</strong></div>` : ''}
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+            ${MOCK_EXAM.shortAnswer.map(sa => renderExplainCard(sa, 'Mock Exam')).join('')}
+          </div>
+        `;
+      }
+
+      // =========================================================================
+      // RAPID-FIRE RECALL (1-BY-1)
+      // =========================================================================
+      let rapidDeck = [];
+      let rapidRevealed = false;
+
+      function startRapidFire(scope) {
+        const keys = scope === 'master' ? ['lec7', 'lec8', 'lec9', 'lec10'] : [scope];
+        const fOnly = !!state.flaggedOnly[scope];
+        let cards = [];
+        keys.forEach(k => {
+          const l = LECTURES[k];
+          l.identifications.forEach(x => cards.push({ id: x.id, lec: l.tabLabel, q: x.q, a: x.a }));
+          l.trueFalse.forEach(x => cards.push({ id: x.id, lec: l.tabLabel, q: `True or False: ${x.q}`, a: `${x.ans ? 'True' : 'False'} — ${x.exp}` }));
+          l.explainIt.forEach(x => cards.push({ id: x.id, lec: l.tabLabel, q: x.q, a: x.exp }));
+        });
+        if (fOnly) cards = cards.filter(c => state.flagged[c.id]);
+        if (!cards.length) {
+          alert('No cards available for Rapid-Fire Recall with the current filter.');
+          return;
+        }
+        // Shuffle deck
+        for (let i = cards.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [cards[i], cards[j]] = [cards[j], cards[i]];
+        }
+        rapidDeck = cards;
+        rapidRevealed = false;
+        document.getElementById('rapidModal').classList.add('open');
+        renderRapidModal();
+      }
+
+      function renderRapidModal() {
+        const box = document.getElementById('rapidBox');
+        if (!rapidDeck.length) {
+          box.innerHTML = `
+            <h3 style="margin:0;">🎉 Rapid-Fire Complete!</h3>
+            <p class="muted">You cleared every card in this deck.</p>
+            <button type="button" class="btn-accent" id="rapidCloseBtn">Close</button>
+          `;
+          document.getElementById('rapidCloseBtn').onclick = closeRapidFire;
+          return;
+        }
+        const cur = rapidDeck[0];
+        box.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge badge-lec">${cur.lec} • ${rapidDeck.length} left</span>
+            <button type="button" class="btn-sm" id="rapidCloseBtn">✕ Close</button>
+          </div>
+          <div style="font-size:1.05rem;font-weight:700;">${cur.q}</div>
+          ${rapidRevealed ? `<div class="answer-box">${cur.a}</div>` : `<button type="button" class="btn-accent" id="rapidFlipBtn">Reveal Answer (Space)</button>`}
+          <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+            <button type="button" class="btn-sm" id="rapidAgainBtn">↻ Drill again (re-queue)</button>
+            <button type="button" class="btn-mint" id="rapidGotItBtn">✓ Got it</button>
+          </div>
+        `;
+        document.getElementById('rapidCloseBtn').onclick = closeRapidFire;
+        const flipBtn = document.getElementById('rapidFlipBtn');
+        if (flipBtn) flipBtn.onclick = () => { rapidRevealed = true; renderRapidModal(); };
+        document.getElementById('rapidAgainBtn').onclick = () => {
+          const first = rapidDeck.shift();
+          rapidDeck.push(first);
+          rapidRevealed = false;
+          renderRapidModal();
+        };
+        document.getElementById('rapidGotItBtn').onclick = () => {
+          const first = rapidDeck.shift();
+          state.done[first.id] = true;
+          saveState();
+          rapidRevealed = false;
+          renderRapidModal();
+          updateProgressUI();
+          renderTopTabs();
+        };
+      }
+
+      function closeRapidFire() {
+        document.getElementById('rapidModal').classList.remove('open');
+        renderAll();
+      }
+
+      // =========================================================================
+      // EVENT WIRING & MAIN RENDER
+      // =========================================================================
+      function escapeHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function renderMain() {
+        const main = document.getElementById('appMain');
+        const tab = state.activeTopTab;
+        if (tab === 'lec11') main.innerHTML = renderLec11View();
+        else if (tab === 'master') main.innerHTML = renderMasterDrillView();
+        else if (tab === 'exam') main.innerHTML = renderMockExamView();
+        else main.innerHTML = renderLectureView(tab);
+
+        wireMainEvents();
+        if (window.renderMathInElement) {
+          window.renderMathInElement(main, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      function wireMainEvents() {
+        const main = document.getElementById('appMain');
+        const restartBtn = document.getElementById('modRestartBtn');
+        if (restartBtn) restartBtn.onclick = confirmRestartProgress;
+
+        main.querySelectorAll('.sub-tab').forEach(btn => {
+          btn.onclick = () => {
+            state.subTabs[state.activeTopTab] = btn.dataset.sub;
+            saveState();
+            renderMain();
+          };
+        });
+
+        main.querySelectorAll('.js-done-btn').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.id;
+            state.done[id] = !state.done[id];
+            saveState();
+            renderAll();
+          };
+        });
+
+        main.querySelectorAll('.js-flag-btn').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.id;
+            state.flagged[id] = !state.flagged[id];
+            saveState();
+            renderMain();
+          };
+        });
+
+        main.querySelectorAll('.js-reveal-btn').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.id;
+            revealed[id] = !revealed[id];
+            renderMain();
+          };
+        });
+
+        main.querySelectorAll('.js-clue-btn').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.id;
+            clueShown[id] = !clueShown[id];
+            renderMain();
+          };
+        });
+
+        main.querySelectorAll('.js-tf-btn').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.id;
+            const chosen = btn.dataset.val === 'true';
+            const allTf = [...LECTURES.lec7.trueFalse, ...LECTURES.lec8.trueFalse, ...LECTURES.lec9.trueFalse, ...LECTURES.lec10.trueFalse];
+            const item = allTf.find(x => x.id === id);
+            if (!item) return;
+            const correct = chosen === item.ans;
+            tfFeedback[id] = { chosen, correct };
+            if (correct) state.done[id] = true;
+            else state.flagged[id] = true;
+            saveState();
+            renderAll();
+          };
+        });
+
+        main.querySelectorAll('.js-check-enum').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.id;
+            const allEn = [...LECTURES.lec7.enumerations, ...LECTURES.lec8.enumerations, ...LECTURES.lec9.enumerations, ...LECTURES.lec10.enumerations];
+            const item = allEn.find(x => x.id === id);
+            if (!item) return;
+            const inputs = Array.from(main.querySelectorAll(`.enum-input[data-enum="${id}"]`));
+            const values = inputs.map(inp => inp.value);
+            let status = [];
+            if (item.ordered) {
+              status = item.items.map((sub, i) => isFuzzyMatch(values[i], sub.accepted));
+            } else {
+              const usedSlots = new Set();
+              status = values.map(v => {
+                for (let i = 0; i < item.items.length; i++) {
+                  if (!usedSlots.has(i) && isFuzzyMatch(v, item.items[i].accepted)) {
+                    usedSlots.add(i);
+                    return true;
+                  }
+                }
+                return false;
+              });
+            }
+            enumResults[id] = { values, status };
+            const allOk = status.every((ok, idx) => ok || state.overrides[`${id}_${idx}`]);
+            if (allOk) state.done[id] = true;
+            else state.flagged[id] = true;
+            saveState();
+            renderAll();
+          };
+        });
+
+        main.querySelectorAll('.js-reveal-enum').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.id;
+            revealed[id] = !revealed[id];
+            renderMain();
+          };
+        });
+
+        main.querySelectorAll('.js-override-btn').forEach(btn => {
+          btn.onclick = () => {
+            state.overrides[btn.dataset.key] = true;
+            saveState();
+            renderMain();
+          };
+        });
+
+        main.querySelectorAll('.js-shuffle-lec').forEach(btn => {
+          btn.onclick = () => {
+            const k = btn.dataset.lec;
+            const l = LECTURES[k];
+            const shuf = arr => arr.map(x => x.id).sort(() => Math.random() - 0.5);
+            shuffledOrder[`${k}_id`] = shuf(l.identifications);
+            shuffledOrder[`${k}_tf`] = shuf(l.trueFalse);
+            shuffledOrder[`${k}_en`] = shuf(l.enumerations);
+            renderMain();
+          };
+        });
+
+        main.querySelectorAll('.js-shuffle-master').forEach(btn => {
+          btn.onclick = () => {
+            const all = ['lec7', 'lec8', 'lec9', 'lec10'];
+            const shuf = arr => arr.map(x => x.id).sort(() => Math.random() - 0.5);
+            shuffledOrder.master_id = shuf(all.flatMap(k => LECTURES[k].identifications));
+            shuffledOrder.master_tf = shuf(all.flatMap(k => LECTURES[k].trueFalse));
+            shuffledOrder.master_en = shuf(all.flatMap(k => LECTURES[k].enumerations));
+            shuffledOrder.master_ex = shuf(all.flatMap(k => LECTURES[k].explainIt));
+            renderMain();
+          };
+        });
+
+        main.querySelectorAll('.js-show-all').forEach(btn => {
+          btn.onclick = () => {
+            const l = LECTURES[btn.dataset.lec];
+            [...l.identifications, ...l.enumerations, ...l.explainIt].forEach(x => { revealed[x.id] = true; });
+            renderMain();
+          };
+        });
+
+        main.querySelectorAll('.js-hide-all').forEach(btn => {
+          btn.onclick = () => {
+            const l = LECTURES[btn.dataset.lec];
+            [...l.identifications, ...l.enumerations, ...l.explainIt].forEach(x => { revealed[x.id] = false; });
+            renderMain();
+          };
+        });
+
+        main.querySelectorAll('.js-flag-filter').forEach(btn => {
+          btn.onclick = () => {
+            const sc = btn.dataset.scope;
+            state.flaggedOnly[sc] = !state.flaggedOnly[sc];
+            saveState();
+            renderMain();
+          };
+        });
+
+        main.querySelectorAll('.js-master-filter').forEach(btn => {
+          btn.onclick = () => {
+            state.masterFilter = btn.dataset.filter;
+            saveState();
+            renderMain();
+          };
+        });
+
+        main.querySelectorAll('.js-rapid-start').forEach(btn => {
+          btn.onclick = () => startRapidFire(btn.dataset.scope);
+        });
+
+        // Mock Exam wiring
+        main.querySelectorAll('.js-exam-id-input').forEach(inp => {
+          inp.onfocus = () => { focusedExamInputId = inp.dataset.id; };
+          inp.oninput = () => {
+            state.exam.idInputs[inp.dataset.id] = inp.value;
+            saveState();
+          };
+        });
+        main.querySelectorAll('.js-exam-clear').forEach(btn => {
+          btn.onclick = () => {
+            delete state.exam.idInputs[btn.dataset.id];
+            saveState();
+            renderMain();
+          };
+        });
+        main.querySelectorAll('.wb-chip').forEach(chip => {
+          chip.onclick = () => {
+            const term = chip.dataset.term;
+            let targetId = focusedExamInputId;
+            if (!targetId || (state.exam.idInputs[targetId] || '').trim()) {
+              const nextEmpty = MOCK_EXAM.identification.find(item => !(state.exam.idInputs[item.id] || '').trim());
+              if (nextEmpty) targetId = nextEmpty.id;
+            }
+            if (targetId) {
+              state.exam.idInputs[targetId] = term;
+              focusedExamInputId = null;
+              saveState();
+              renderMain();
+            }
+          };
+        });
+        main.querySelectorAll('.js-exam-tf').forEach(btn => {
+          btn.onclick = () => {
+            state.exam.tfAnswers[btn.dataset.id] = btn.dataset.val === 'true';
+            saveState();
+            renderMain();
+          };
+        });
+        main.querySelectorAll('.js-exam-enum').forEach(inp => {
+          inp.oninput = () => {
+            state.exam.enumInputs[inp.dataset.key] = inp.value;
+            saveState();
+          };
+        });
+        const checkExamBtn = document.getElementById('examCheckBtn');
+        if (checkExamBtn) checkExamBtn.onclick = () => { state.exam.checked = true; saveState(); renderMain(); };
+        const resetExamBtn = document.getElementById('examResetBtn');
+        if (resetExamBtn) resetExamBtn.onclick = () => {
+          if (confirm('Reset all Mock Exam answers?')) {
+            state.exam = { idInputs: {}, tfAnswers: {}, enumInputs: {}, checked: false };
+            saveState();
+            renderMain();
+          }
+        };
+      }
+
+      function renderAll() {
+        applyTheme();
+        renderTopTabs();
+        renderMain();
+        updateProgressUI();
+      }
+
+      // Global listeners
+      document.getElementById('themeToggleBtn').onclick = () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+      };
+      document.getElementById('printBtn').onclick = () => window.print();
+      document.getElementById('sideToggleBtn').onclick = () => {
+        document.getElementById('sidePanel').classList.toggle('open');
+        updateProgressUI();
+      };
+      document.getElementById('sideCloseBtn').onclick = () => {
+        document.getElementById('sidePanel').classList.remove('open');
+      };
+
+      window.addEventListener('scroll', () => {
+        const pct = getScrollPct();
+        const bar = document.getElementById('scrollProgressBar');
+        if (bar) bar.style.width = `${pct}%`;
+        const sideScroll = document.getElementById('sideScrollPct');
+        if (sideScroll) sideScroll.textContent = `${pct}%`;
+      }, { passive: true });
+
+      window.addEventListener('keydown', e => {
+        const modal = document.getElementById('rapidModal');
+        if (modal.classList.contains('open') && e.code === 'Space') {
+          e.preventDefault();
+          rapidRevealed = !rapidRevealed;
+          renderRapidModal();
+        } else if (modal.classList.contains('open') && e.code === 'Escape') {
+          closeRapidFire();
+        }
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
